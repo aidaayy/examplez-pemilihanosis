@@ -27,9 +27,9 @@
 
   <style>
     :root {
-      --color-navy: #0B1E3F;
+      --color-navy: #0B1F3A;
       --color-blue: #1D4ED8;
-      --color-gold: #D4AF37;
+      --color-gold: #D97706;
       --color-surface: #F8FAFC;
     }
 
@@ -44,7 +44,6 @@
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    /* Dynamic Theme Utility Classes */
     .bg-theme-navy { background-color: var(--color-navy); }
     .text-theme-navy { color: var(--color-navy); }
     .border-theme-navy { border-color: var(--color-navy); }
@@ -62,29 +61,27 @@
     }
 
     .gold-gradient {
-      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 70%, #FBF5B7 100%);
+      background: linear-gradient(135deg, #B45309 0%, #FCD34D 48%, #D97706 75%, #FEF08A 100%);
     }
 
     .winner-card-glow {
-      box-shadow: 0 20px 50px -12px rgba(212, 175, 55, 0.35), 0 0 0 2px var(--color-gold);
+      box-shadow: 0 20px 50px -12px rgba(245, 158, 11, 0.35), 0 0 0 2px #F59E0B;
     }
 
     .fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
+      animation: fadeIn 0.3s ease-out forwards;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #F1F5F9; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
-    /* Print Styles for Official School Report & Voter Cards */
     #print-report-area {
       display: none;
     }
@@ -122,7 +119,7 @@
   <!-- ==================== LOADING OVERLAY ==================== -->
   <div id="global-loader" class="fixed inset-0 z-[100] bg-theme-navy flex flex-col items-center justify-center text-white transition-opacity duration-300">
     <div class="w-14 h-14 border-4 border-white/20 border-t-amber-400 rounded-full animate-spin mb-4"></div>
-    <p class="text-sm font-medium tracking-wide text-slate-200">Menghubungkan ke Sistem E-Voting...</p>
+    <p class="text-sm font-medium tracking-wide text-slate-200">Menyinkronkan dengan Database Cloud...</p>
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
@@ -133,35 +130,38 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Brand / Logos -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-            <div class="flex items-center -space-x-2">
-              <div id="nav-school-logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1 shadow-md flex items-center justify-center overflow-hidden border-2 border-theme-gold"></div>
-              <div id="nav-osis-logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1 shadow-md flex items-center justify-center overflow-hidden border-2 border-white"></div>
+            <div class="flex items-center gap-1.5">
+              <div id="nav-school-logo" class="w-10 h-10 sm:w-11 sm:h-11 bg-white p-1 shadow-md flex items-center justify-center overflow-hidden rounded-full border-2 border-amber-400"></div>
+              <div id="nav-osis-logo" class="w-10 h-10 sm:w-11 sm:h-11 bg-white p-1 shadow-md flex items-center justify-center overflow-hidden rounded-full border-2 border-white"></div>
             </div>
             <div class="hidden sm:block">
               <p id="nav-school-name" class="text-sm font-bold leading-tight tracking-wide text-white group-hover:text-amber-300 transition">SMP Terpadu Bina Insani</p>
               <p id="nav-period" class="text-xs text-slate-300">E-Voting OSIS • Periode 2027/2028</p>
             </div>
           </button>
-          <!-- Quick Shortcut Edit Logo when Admin is logged in -->
-          <button onclick="quickJumpEditLogo()" id="nav-quick-logo-btn" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-900 border border-amber-400/40 text-[11px] font-bold transition items-center gap-1" title="Edit Logo Sekolah & OSIS">
-            <i data-lucide="image" class="w-3.5 h-3.5"></i>
-            <span class="hidden lg:inline">Edit Logo</span>
+          <!-- Shortcut Edit Logo when Admin is logged in -->
+          <button onclick="openLogoEditorShortcut()" id="nav-edit-logo-btn" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400 hover:text-slate-900 text-amber-300 text-[11px] font-bold border border-amber-400/40 transition items-center gap-1">
+            <i data-lucide="image" class="w-3 h-3"></i> Edit Logo
           </button>
         </div>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Beranda</button>
-          <button onclick="navigateTo('candidates')" data-nav="candidates" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Kandidat</button>
-          <button onclick="navigateTo('vote')" data-nav="vote" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Bilik Suara</button>
-          <button onclick="navigateTo('results')" data-nav="results" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10 flex items-center gap-1.5">
+        <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Beranda</button>
+          <button onclick="navigateTo('candidates')" data-nav="candidates" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Kandidat</button>
+          <button onclick="navigateTo('vote')" data-nav="vote" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10">Bilik Suara</button>
+          <button onclick="navigateTo('results')" data-nav="results" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition hover:bg-white/10 flex items-center gap-1.5">
             <span>Hasil</span>
             <span id="nav-result-dot" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           </button>
           <div class="w-px h-6 bg-white/20 mx-1"></div>
-          <button onclick="openAdminEntry()" id="nav-admin-btn" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white/10 hover:bg-theme-gold hover:text-slate-900 transition flex items-center gap-1.5 border border-white/15">
+          <!-- Cloud Sync Indicator -->
+          <span id="header-cloud-status" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Tersimpan Permanen di Cloud ✓
+          </span>
+          <button onclick="openAdminEntry()" id="nav-admin-btn" class="ml-1 px-3.5 py-2 rounded-xl text-sm font-semibold bg-white/10 hover:bg-amber-400 hover:text-slate-900 transition flex items-center gap-1.5 border border-white/15">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
             <span id="nav-admin-label">Admin</span>
           </button>
@@ -201,7 +201,7 @@
 
     <!-- 1. HALAMAN BERANDA -->
     <section id="view-home" class="view-section fade-in">
-      <!-- Winner Announcement Banner (Visible only when Admin publishes results) -->
+      <!-- Winner Announcement Banner -->
       <div id="home-winner-banner" class="hidden bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-900 shadow-md">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
           <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-wide">
@@ -220,14 +220,15 @@
         <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10 text-center">
-          <!-- Dual Logos + Quick Edit Button for Admin -->
-          <div class="relative inline-flex items-center justify-center gap-4 sm:gap-6 mb-6">
-            <div id="hero-school-logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-2 shadow-xl flex items-center justify-center overflow-hidden border-2 border-theme-gold transition-all"></div>
-            <div class="h-12 w-px bg-white/25"></div>
-            <div id="hero-osis-logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-2 shadow-xl flex items-center justify-center overflow-hidden border-2 border-white/80 transition-all"></div>
-
-            <button onclick="quickJumpEditLogo()" id="hero-quick-logo-btn" class="hidden absolute -bottom-3 px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-extrabold text-[11px] shadow-lg hover:bg-amber-300 transition items-center gap-1">
-              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Edit Logo
+          <!-- Dual Logos + Admin Shortcut -->
+          <div class="relative inline-flex flex-col items-center mb-6">
+            <div class="flex items-center justify-center gap-4 sm:gap-6">
+              <div id="hero-school-logo" class="w-20 h-20 sm:w-24 sm:h-24 bg-white p-2 shadow-xl flex items-center justify-center overflow-hidden rounded-full border-2 border-amber-400"></div>
+              <div class="h-12 w-px bg-white/25"></div>
+              <div id="hero-osis-logo" class="w-20 h-20 sm:w-24 sm:h-24 bg-white p-2 shadow-xl flex items-center justify-center overflow-hidden rounded-full border-2 border-white/80"></div>
+            </div>
+            <button onclick="openLogoEditorShortcut()" id="hero-edit-logo-btn" class="hidden mt-3 px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-900 text-xs font-extrabold shadow-lg hover:bg-amber-300 transition items-center gap-1.5">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Logo Sekolah &amp; OSIS
             </button>
           </div>
 
@@ -242,9 +243,9 @@
           <!-- Titles -->
           <p id="hero-school-name" class="text-amber-300 font-bold tracking-widest uppercase text-xs sm:text-sm mb-2">SMP TERPADU BINA INSANI</p>
           <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto mb-3">
-            E-Voting Pemilihan Ketua dan Wakil Ketua OSIS
+            Pemilihan Ketua dan Wakil Ketua OSIS
           </h1>
-          <p class="inline-block px-4 py-1 rounded-lg bg-theme-gold/20 border border-theme-gold/50 text-amber-200 font-bold text-sm sm:text-base mb-5">
+          <p class="inline-block px-4 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 font-bold text-sm sm:text-base mb-5">
             Periode <span id="hero-period">2027/2028</span>
           </p>
           <p id="hero-slogan" class="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto italic font-light mb-8">
@@ -253,7 +254,7 @@
 
           <!-- CTA Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <button onclick="navigateTo('vote')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-theme-gold hover:brightness-110 text-slate-900 font-extrabold text-base sm:text-lg shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+            <button onclick="navigateTo('vote')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-base sm:text-lg shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
               <i data-lucide="vote" class="w-5 h-5"></i>
               <span>MULAI MEMILIH</span>
             </button>
@@ -268,7 +269,6 @@
       <!-- Info Cards Section -->
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 pb-16">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Jadwal -->
           <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-blue-50 text-theme-blue flex items-center justify-center shrink-0">
               <i data-lucide="calendar-clock" class="w-6 h-6"></i>
@@ -280,7 +280,6 @@
             </div>
           </div>
 
-          <!-- Jumlah Kandidat -->
           <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <i data-lucide="award" class="w-6 h-6"></i>
@@ -288,11 +287,10 @@
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Pasangan Calon</p>
               <p class="font-bold text-slate-800 text-base"><span id="info-candidate-count">3</span> Paslon Terdaftar</p>
-              <p class="text-sm text-slate-500 mt-0.5">Kenali visi, misi & program kerja</p>
+              <p class="text-sm text-slate-500 mt-0.5">Kenali visi, misi &amp; program kerja</p>
             </div>
           </div>
 
-          <!-- Kerahasiaan -->
           <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <i data-lucide="lock" class="w-6 h-6"></i>
@@ -300,7 +298,7 @@
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Asas LUBER JURDIL</p>
               <p class="font-bold text-slate-800 text-base">Suara 100% Rahasia</p>
-              <p class="text-sm text-slate-500 mt-0.5">Identitas pemilih dipisah dari pilihan</p>
+              <p class="text-sm text-slate-500 mt-0.5">Identitas dipisah dari pilihan suara</p>
             </div>
           </div>
         </div>
@@ -309,7 +307,7 @@
         <div class="mt-10 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
           <div class="text-center mb-8">
             <h2 class="text-xl sm:text-2xl font-extrabold text-theme-navy">Tata Cara E-Voting</h2>
-            <p class="text-sm text-slate-500 mt-1">Ikuti 4 langkah mudah menggunakan Kode Pemilih dari panitia</p>
+            <p class="text-sm text-slate-500 mt-1">Ikuti 4 langkah mudah untuk menyalurkan hak suaramu</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
@@ -320,17 +318,17 @@
             <div class="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
               <div class="w-10 h-10 rounded-full bg-theme-blue text-white font-bold flex items-center justify-center mx-auto mb-3">2</div>
               <h3 class="font-bold text-slate-800 text-sm mb-1">Masukkan Kode Pemilih</h3>
-              <p class="text-xs text-slate-500">Buka Bilik Suara dan masukkan Kode Pemilih (Token) unikmu.</p>
+              <p class="text-xs text-slate-500">Buka Bilik Suara dan masukkan Kode Pemilih (Token Unik) dari panitia.</p>
             </div>
             <div class="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <div class="w-10 h-10 rounded-full bg-theme-gold text-slate-900 font-bold flex items-center justify-center mx-auto mb-3">3</div>
+              <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-900 font-bold flex items-center justify-center mx-auto mb-3">3</div>
               <h3 class="font-bold text-slate-800 text-sm mb-1">Pilih 1 Paslon</h3>
-              <p class="text-xs text-slate-500">Pastikan Nama & Kelasmu benar, lalu pilih pasangan calonmu.</p>
+              <p class="text-xs text-slate-500">Pastikan nama &amp; kelasmu benar, lalu pilih pasangan calon pilihanmu.</p>
             </div>
             <div class="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
               <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center mx-auto mb-3">4</div>
-              <h3 class="font-bold text-slate-800 text-sm mb-1">Selesai & Aman</h3>
-              <p class="text-xs text-slate-500">Suara tersimpan secara rahasia dan permanen di sistem.</p>
+              <h3 class="font-bold text-slate-800 text-sm mb-1">Selesai &amp; Aman</h3>
+              <p class="text-xs text-slate-500">Suara tersimpan permanen di server cloud secara rahasia.</p>
             </div>
           </div>
         </div>
@@ -341,16 +339,14 @@
     <section id="view-candidates" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-theme-blue text-xs font-bold uppercase tracking-wider mb-2">Profil Pasangan Calon</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-theme-navy">Kandidat Ketua & Wakil Ketua OSIS</h2>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-theme-navy">Kandidat Ketua &amp; Wakil Ketua OSIS</h2>
         <p class="text-slate-500 text-sm sm:text-base mt-2">Pelajari visi, misi, dan program kerja masing-masing pasangan calon sebelum menentukan pilihanmu.</p>
       </div>
 
-      <div id="candidates-public-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Rendered dynamically -->
-      </div>
+      <div id="candidates-public-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </section>
 
-    <!-- 3. HALAMAN PEMILIHAN (BILIK SUARA) -->
+    <!-- 3. HALAMAN PEMILIHAN (BILIK SUARA — TANPA NIS/NISN) -->
     <section id="view-vote" class="view-section hidden fade-in max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <!-- State A: Voting Closed -->
       <div id="vote-closed-state" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-200 text-center">
@@ -358,11 +354,11 @@
           <i data-lucide="lock" class="w-8 h-8"></i>
         </div>
         <h2 class="text-2xl font-extrabold text-theme-navy mb-2">Bilik Suara Sedang Ditutup</h2>
-        <p class="text-slate-500 text-sm mb-6">Waktu pemilihan belum dibuka atau telah ditutup oleh Panitia / Pembina OSIS.</p>
+        <p class="text-slate-500 text-sm mb-6">Waktu pemilihan belum dibuka atau telah ditutup oleh Panitia &amp; Pembina OSIS.</p>
         <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-theme-navy text-white font-semibold text-sm hover:opacity-90 transition">Kembali ke Beranda</button>
       </div>
 
-      <!-- State B: Voter Verification Form (Hanya Kode Pemilih - Tanpa NIS/NISN) -->
+      <!-- State B: Token Verification Form -->
       <div id="vote-verify-state" class="max-w-md mx-auto bg-white rounded-3xl p-7 sm:p-9 shadow-xl border border-slate-200/80">
         <div class="text-center mb-6">
           <div class="w-14 h-14 rounded-2xl bg-theme-navy text-amber-400 flex items-center justify-center mx-auto mb-4 shadow-md">
@@ -374,11 +370,11 @@
 
         <form id="voter-verify-form" class="space-y-4">
           <div>
-            <label for="voter-code-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kode Pemilih / Token</label>
+            <label for="voter-code-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kode Pemilih (Token)</label>
             <input type="text" id="voter-code-input" required autocomplete="off" placeholder="Contoh: OSIS-7A1"
-              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-lg font-extrabold text-center text-slate-800 uppercase tracking-widest">
+              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-center text-lg font-extrabold text-slate-800 uppercase tracking-widest">
           </div>
-          <p id="voter-verify-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2.5 rounded-lg text-center"></p>
+          <p id="voter-verify-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2.5 rounded-xl border border-rose-200"></p>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-theme-blue hover:brightness-110 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
             <span>Cek Kode Pemilih</span>
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
@@ -386,45 +382,39 @@
         </form>
 
         <div class="mt-6 pt-5 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-400">Kode uji coba siap pakai: <span class="font-mono font-bold text-slate-600">OSIS-7A1</span>, <span class="font-mono font-bold text-slate-600">OSIS-8A1</span>, <span class="font-mono font-bold text-slate-600">OSIS-9A1</span></p>
+          <p class="text-xs text-slate-400">Contoh kode uji coba: <span class="font-mono font-bold text-slate-600">OSIS-7A1</span>, <span class="font-mono font-bold text-slate-600">OSIS-8A1</span>, <span class="font-mono font-bold text-slate-600">OSIS-9A1</span></p>
         </div>
       </div>
 
-      <!-- State B2: Konfirmasi Identitas Siswa (Nama & Kelas) sebelum masuk Surat Suara -->
-      <div id="vote-identity-confirm-state" class="hidden max-w-md mx-auto bg-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-theme-blue/30 text-center fade-in">
-        <div class="w-16 h-16 rounded-2xl bg-blue-50 text-theme-blue flex items-center justify-center mx-auto mb-4">
+      <!-- State B2: Voter Identity Confirmation Card -->
+      <div id="vote-confirm-identity-state" class="hidden max-w-md mx-auto bg-white rounded-3xl p-7 sm:p-9 shadow-xl border border-slate-200/80 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-200">
           <i data-lucide="user-check" class="w-8 h-8"></i>
         </div>
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">Kode Pemilih Valid</span>
-        <h2 class="text-xl font-extrabold text-theme-navy mb-1">Konfirmasi Identitas Pemilih</h2>
-        <p class="text-xs text-slate-500 mb-5">Pastikan Nama dan Kelas di bawah ini adalah data dirimu:</p>
-
-        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-6 text-left space-y-2.5">
-          <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
-            <span class="text-xs text-slate-500">Kode Pemilih</span>
-            <span id="id-confirm-code" class="font-mono font-extrabold text-theme-blue text-sm">-</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-2">Kode Terverifikasi</span>
+        <h2 class="text-xl font-extrabold text-theme-navy mb-4">Konfirmasi Identitas Pemilih</h2>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2 mb-6">
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Nama Lengkap:</span>
+            <span id="id-card-name" class="font-extrabold text-slate-800">-</span>
           </div>
-          <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
-            <span class="text-xs text-slate-500">Nama Lengkap</span>
-            <span id="id-confirm-name" class="font-extrabold text-slate-800 text-sm sm:text-base">-</span>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Kelas:</span>
+            <span id="id-card-kelas" class="font-bold text-theme-blue">-</span>
           </div>
-          <div class="flex justify-between items-center">
-            <span class="text-xs text-slate-500">Kelas</span>
-            <span id="id-confirm-kelas" class="font-bold text-slate-700 text-sm">-</span>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Kode Pemilih:</span>
+            <span id="id-card-code" class="font-mono font-bold text-slate-700">-</span>
           </div>
         </div>
-
+        <p class="text-xs text-slate-500 mb-5">Pastikan nama dan kelas di atas benar milikmu sebelum melanjutkan ke bilik suara.</p>
         <div class="flex gap-3">
-          <button onclick="cancelVotingSession()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-            Bukan Saya
-          </button>
-          <button onclick="proceedToBallot()" class="flex-1 py-3 rounded-xl bg-theme-blue hover:brightness-110 text-white font-bold text-sm shadow transition">
-            Ya, Benar &amp; Lanjut
-          </button>
+          <button onclick="cancelVotingSession()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Bukan Saya</button>
+          <button onclick="proceedToBallot()" class="flex-1 py-3 rounded-xl bg-theme-blue hover:brightness-110 text-white font-bold text-sm shadow transition">Benar, Lanjut Pilih →</button>
         </div>
       </div>
 
-      <!-- State C: Ballot Paper (Pemilihan Paslon) -->
+      <!-- State C: Ballot Paper -->
       <div id="vote-ballot-state" class="hidden">
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -432,7 +422,7 @@
               <i data-lucide="user-check" class="w-5 h-5"></i>
             </div>
             <div>
-              <p class="text-xs text-slate-500">Pemilih Terverifikasi</p>
+              <p class="text-xs text-slate-500">Pemilih Aktif</p>
               <p id="active-voter-info" class="font-bold text-slate-800 text-sm sm:text-base">-</p>
             </div>
           </div>
@@ -443,12 +433,10 @@
 
         <div class="text-center mb-8">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-theme-navy">Surat Suara Digital</h2>
-          <p class="text-slate-500 text-sm mt-1">Klik tombol <strong>PILIH PASLON</strong> pada pasangan calon pilihanmu. Pilihan bersifat rahasia.</p>
+          <p class="text-slate-500 text-sm mt-1">Klik tombol <strong>PILIH PASLON</strong> pada pasangan calon pilihanmu. Pilihan bersifat 100% rahasia.</p>
         </div>
 
-        <div id="ballot-candidates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="ballot-candidates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
 
       <!-- State D: Thank You Screen -->
@@ -458,7 +446,7 @@
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-theme-navy mb-2">Terima Kasih!</h2>
         <p class="text-slate-600 text-sm sm:text-base mb-6">
-          Suaramu telah berhasil dicatat secara <strong>rahasia dan permanen</strong>. Partisipasimu sangat berarti bagi kemajuan OSIS <span class="thanks-school-name font-semibold">SMP Terpadu Bina Insani</span>.
+          Suaramu telah berhasil dicatat secara <strong>rahasia dan permanen</strong> di server cloud. Partisipasimu sangat berarti bagi kemajuan OSIS <span class="thanks-school-name font-semibold">SMP Terpadu Bina Insani</span>.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <button onclick="resetVoteView(); navigateTo('home')" class="px-6 py-3 rounded-xl bg-theme-navy text-white font-semibold text-sm hover:opacity-90 transition">Kembali ke Beranda</button>
@@ -467,7 +455,7 @@
       </div>
     </section>
 
-    <!-- 4. HALAMAN HASIL & PENGUMUMAN PEMENANG -->
+    <!-- 4. HALAMAN HASIL & SPOTLIGHT FOTO PEMENANG -->
     <section id="view-results" class="view-section hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <!-- Locked State -->
       <div id="results-locked-state" class="max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-200 text-center">
@@ -475,20 +463,25 @@
           <i data-lucide="shield-alert" class="w-10 h-10"></i>
         </div>
         <h2 class="text-2xl font-extrabold text-theme-navy mb-2">Hasil Resmi Belum Dibuka</h2>
-        <p class="text-slate-500 text-sm sm:text-base leading-relaxed mb-6">
-          Perolehan suara dan pengumuman pemenang sedang dijaga kerahasiaannya. Hasil resmi menunggu pengumuman dari <strong>Panitia & Pembina OSIS</strong>.
+        <p class="text-slate-500 text-sm sm:text-base leading-relaxed mb-5">
+          Perolehan suara dan foto pemenang sedang dijaga kerahasiaannya hingga pengumuman resmi dibuka oleh <strong>Pembina OSIS &amp; Panitia</strong>.
         </p>
-        <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-theme-navy text-white font-semibold text-sm hover:opacity-90 transition">Kembali ke Beranda</button>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600 mb-6">
+          <i data-lucide="users" class="w-4 h-4 text-theme-blue"></i>
+          <span>Partisipasi Masuk: <strong id="locked-part-info">0 / 0 Pemilih (0%)</strong></span>
+        </div>
+        <div>
+          <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-theme-navy text-white font-semibold text-sm hover:opacity-90 transition">Kembali ke Beranda</button>
+        </div>
       </div>
 
       <!-- Published State -->
       <div id="results-published-state" class="hidden space-y-10">
-        <!-- Header -->
         <div class="text-center">
           <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-3">
             <i data-lucide="trophy" class="w-4 h-4"></i> Pengumuman Resmi
           </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-theme-navy">Hasil Pemilihan Ketua & Wakil Ketua OSIS</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-theme-navy">Hasil Pemilihan Ketua &amp; Wakil Ketua OSIS</h2>
           <p class="text-slate-500 mt-1"><span class="res-school-name">SMP Terpadu Bina Insani</span> • Periode <span class="res-period">2027/2028</span></p>
         </div>
 
@@ -497,19 +490,19 @@
           <div class="absolute top-0 right-0 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
           <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8">
             <div class="relative shrink-0">
-              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-theme-gold shadow-2xl bg-slate-800">
+              <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-4 border-amber-400 shadow-2xl bg-slate-800">
                 <img id="winner-photo" src="" alt="Foto Pemenang" class="w-full h-full object-cover">
               </div>
               <div class="absolute -top-4 -left-4 w-14 h-14 rounded-2xl gold-gradient text-slate-900 font-extrabold flex flex-col items-center justify-center shadow-lg border-2 border-white">
                 <i data-lucide="crown" class="w-6 h-6"></i>
               </div>
-              <div id="winner-badge-no" class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-theme-gold text-slate-900 font-extrabold text-xs tracking-wider shadow-md whitespace-nowrap">
+              <div id="winner-badge-no" class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs tracking-wider shadow-md whitespace-nowrap">
                 PASLON 01
               </div>
             </div>
 
             <div class="text-center lg:text-left flex-1">
-              <p class="text-amber-300 font-bold uppercase tracking-widest text-xs sm:text-sm mb-2">Ketua & Wakil Ketua OSIS Terpilih</p>
+              <p class="text-amber-300 font-bold uppercase tracking-widest text-xs sm:text-sm mb-2">Ketua &amp; Wakil Ketua OSIS Terpilih</p>
               <h3 id="winner-names" class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">-</h3>
               <p id="winner-motto" class="text-slate-300 italic text-sm sm:text-base mb-6">""</p>
 
@@ -561,9 +554,7 @@
           </div>
           <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
             <h3 class="font-bold text-theme-navy text-lg mb-4">Rincian Perolehan Setiap Paslon</h3>
-            <div id="public-results-breakdown" class="space-y-4">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="public-results-breakdown" class="space-y-4"></div>
           </div>
         </div>
       </div>
@@ -574,8 +565,13 @@
       <!-- Admin Header -->
       <div class="bg-theme-navy text-white rounded-3xl p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
         <div>
-          <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
-            <i data-lucide="shield-check" class="w-4 h-4"></i> Panel Pembina OSIS & Panitia
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-amber-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Panel Pembina OSIS
+            </span>
+            <span id="admin-cloud-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">
+              Tersimpan Permanen di Cloud ✓
+            </span>
           </div>
           <h2 class="text-2xl font-extrabold">Dashboard Admin E-Voting</h2>
         </div>
@@ -588,38 +584,32 @@
       </div>
 
       <!-- Admin Tabs Navigation -->
-      <div class="flex overflow-x-auto gap-2 pb-2 mb-6 no-scrollbar">
-        <button onclick="switchAdminTab('overview')" data-atab="overview" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-theme-blue text-white shadow">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Ringkasan & Hasil
-        </button>
-        <button onclick="switchAdminTab('cms')" data-atab="cms" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="image" class="w-4 h-4"></i> Logo & CMS Tampilan
+      <div class="flex overflow-x-auto gap-2 pb-2 mb-6">
+        <button onclick="switchAdminTab('cms')" data-atab="cms" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-theme-blue text-white shadow">
+          <i data-lucide="sliders" class="w-4 h-4"></i> CMS, Logo &amp; Kontrol
         </button>
         <button onclick="switchAdminTab('candidates')" data-atab="candidates" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="users" class="w-4 h-4"></i> Kandidat
+          <i data-lucide="users" class="w-4 h-4"></i> Kelola Kandidat
         </button>
         <button onclick="switchAdminTab('voters')" data-atab="voters" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="ticket" class="w-4 h-4"></i> Pemilih & Token
+          <i data-lucide="ticket" class="w-4 h-4"></i> Pemilih &amp; Token
         </button>
         <button onclick="switchAdminTab('reports')" data-atab="reports" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="printer" class="w-4 h-4"></i> Cetak & Laporan
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Rekap &amp; Laporan Resmi
         </button>
         <button onclick="switchAdminTab('guide')" data-atab="guide" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="book-open" class="w-4 h-4"></i> Panduan
-        </button>
-        <button onclick="switchAdminTab('account')" data-atab="account" class="atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <i data-lucide="lock" class="w-4 h-4"></i> Akun & Reset
+          <i data-lucide="book-open" class="w-4 h-4"></i> Akun &amp; Panduan
         </button>
       </div>
 
-      <!-- TAB 1: RINGKASAN & KONTROL HASIL -->
-      <div id="atab-overview" class="atab-panel space-y-6">
-        <!-- Quick Controls -->
+      <!-- TAB 1: CMS, EDITOR LOGO MANUAL & KONTROL -->
+      <div id="atab-cms" class="atab-panel space-y-6">
+        <!-- Quick Switches -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between gap-4">
             <div>
               <h3 class="font-bold text-slate-800">Status Bilik Suara (Pemilihan)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Buka atau tutup akses voting bagi murid.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Buka atau tutup akses voting bagi siswa.</p>
             </div>
             <button id="toggle-voting-btn" onclick="toggleVotingStatus()" class="px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm shrink-0">
               DIBUKA
@@ -627,8 +617,8 @@
           </div>
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between gap-4">
             <div>
-              <h3 class="font-bold text-slate-800">Pengumuman Resmi & Foto Pemenang</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Tampilkan foto pemenang & hasil suara ke publik.</p>
+              <h3 class="font-bold text-slate-800">Pengumuman Resmi &amp; Foto Pemenang</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Tampilkan foto pemenang &amp; grafik suara di halaman Hasil.</p>
             </div>
             <button id="toggle-publish-btn" onclick="togglePublishStatus()" class="px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm shrink-0">
               TERKUNCI
@@ -636,130 +626,82 @@
           </div>
         </div>
 
-        <!-- Live Stats -->
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-            <p class="text-xs font-semibold text-slate-400 uppercase">Total Pemilih</p>
-            <p id="adm-stat-total" class="text-2xl font-extrabold text-theme-navy mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-            <p class="text-xs font-semibold text-slate-400 uppercase">Sudah Memilih</p>
-            <p id="adm-stat-voted" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-            <p class="text-xs font-semibold text-slate-400 uppercase">Belum Memilih</p>
-            <p id="adm-stat-notvoted" class="text-2xl font-extrabold text-rose-500 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-            <p class="text-xs font-semibold text-slate-400 uppercase">Suara Masuk</p>
-            <p id="adm-stat-votes" class="text-2xl font-extrabold text-theme-blue mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 col-span-2 lg:col-span-1">
-            <p class="text-xs font-semibold text-slate-400 uppercase">Partisipasi</p>
-            <p id="adm-stat-part" class="text-2xl font-extrabold text-amber-600 mt-1">0%</p>
-          </div>
-        </div>
-
-        <!-- Live Chart & Winner Preview -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <h3 class="font-bold text-theme-navy mb-4">Grafik Perolehan Suara (Live Real-Time)</h3>
-            <div class="relative h-72">
-              <canvas id="admin-live-chart"></canvas>
+        <!-- Editor Logo Sekolah & OSIS Manual -->
+        <div id="logo-editor-box" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-extrabold text-theme-navy flex items-center gap-2">
+                <i data-lucide="image" class="w-5 h-5 text-theme-blue"></i> Editor Logo Sekolah &amp; Logo OSIS Manual
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Unggah file gambar logo, atur bentuk bingkai, dan simpan otomatis ke database cloud.</p>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 mr-2">Bentuk Bingkai Logo:</label>
+              <select id="cms-logo-shape" onchange="previewLogoShape()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 outline-none">
+                <option value="circle">Lingkaran</option>
+                <option value="rounded">Kotak Sudut Tumpul</option>
+                <option value="none">Tanpa Bingkai</option>
+              </select>
             </div>
           </div>
 
-          <div class="bg-theme-navy text-white rounded-2xl p-6 shadow-md flex flex-col items-center justify-center text-center border-2 border-theme-gold/60">
-            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">Unggul Sementara</span>
-            <div class="w-32 h-32 rounded-2xl overflow-hidden border-2 border-theme-gold mb-3 bg-slate-800">
-              <img id="adm-leader-photo" src="" alt="Pemenang Sementara" class="w-full h-full object-cover">
-            </div>
-            <p id="adm-leader-no" class="text-xs font-bold text-amber-300">PASLON -</p>
-            <h4 id="adm-leader-names" class="font-extrabold text-lg mt-0.5 leading-snug">Belum ada suara</h4>
-            <p id="adm-leader-votes" class="text-sm text-slate-300 mt-2">0 Suara (0%)</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: PENGATURAN LOGO & CMS TAMPILAN -->
-      <div id="atab-cms" class="atab-panel hidden space-y-6">
-        <!-- Sticky Save Header -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-xl font-extrabold text-theme-navy">Pengaturan Logo & Identitas Sekolah</h3>
-            <p class="text-xs text-slate-500">Unggah logo sekolah & OSIS secara manual dari HP/laptop, atur bingkai, teks, jadwal, dan tema warna.</p>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="confirmResetCMS()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-xs font-bold transition">
-              RESET PENGATURAN
-            </button>
-            <button onclick="saveCMSSettings()" class="px-5 py-2.5 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
-              <i data-lucide="save" class="w-4 h-4"></i> SIMPAN PERUBAHAN
-            </button>
-          </div>
-        </div>
-
-        <!-- AREA KHUSUS EDITOR LOGO SEKOLAH & LOGO OSIS -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Card Logo Sekolah -->
-          <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-blue-100">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-theme-blue text-xs font-extrabold uppercase">Logo 1: Logo Sekolah</span>
-              <button type="button" onclick="resetSingleLogo('school')" class="text-xs font-bold text-rose-600 hover:underline">Reset ke Default</button>
-            </div>
-            <div class="flex flex-col sm:flex-row items-center gap-5">
-              <div id="cms-preview-school-logo" class="w-28 h-28 rounded-full bg-slate-50 p-2 border-2 border-theme-gold shadow-inner flex items-center justify-center shrink-0 overflow-hidden"></div>
-              <div class="flex-1 w-full space-y-3">
-                <label class="w-full py-2.5 px-4 rounded-xl bg-theme-navy hover:opacity-95 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow transition">
-                  <i data-lucide="upload" class="w-4 h-4 text-amber-300"></i>
-                  <span>Pilih & Unggah Logo Sekolah</span>
-                  <input type="file" id="cms-upload-school-logo" accept="image/*" onchange="handleLogoUpload(event, 'school')" class="hidden">
-                </label>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Bentuk Bingkai Logo</label>
-                  <select id="cms-school-logo-shape" onchange="previewLogoShape()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                    <option value="circle">Lingkaran (Bulat)</option>
-                    <option value="rounded">Kotak Sudut Tumpul</option>
-                    <option value="none">Tanpa Bingkai / Transparan</option>
-                  </select>
-                </div>
-                <p class="text-[11px] text-slate-400">Mendukung JPG, PNG, WEBP. Otomatis dikompres agar ringan.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Logo OSIS -->
-          <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-amber-100">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold uppercase">Logo 2: Logo OSIS</span>
-              <button type="button" onclick="resetSingleLogo('osis')" class="text-xs font-bold text-rose-600 hover:underline">Reset ke Default</button>
-            </div>
-            <div class="flex flex-col sm:flex-row items-center gap-5">
-              <div id="cms-preview-osis-logo" class="w-28 h-28 rounded-full bg-slate-50 p-2 border-2 border-slate-300 shadow-inner flex items-center justify-center shrink-0 overflow-hidden"></div>
-              <div class="flex-1 w-full space-y-3">
-                <label class="w-full py-2.5 px-4 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow transition">
-                  <i data-lucide="upload" class="w-4 h-4"></i>
-                  <span>Pilih & Unggah Logo OSIS</span>
-                  <input type="file" id="cms-upload-osis-logo" accept="image/*" onchange="handleLogoUpload(event, 'osis')" class="hidden">
-                </label>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Bentuk Bingkai Logo</label>
-                  <select id="cms-osis-logo-shape" onchange="previewLogoShape()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                    <option value="circle">Lingkaran (Bulat)</option>
-                    <option value="rounded">Kotak Sudut Tumpul</option>
-                    <option value="none">Tanpa Bingkai / Transparan</option>
-                  </select>
-                </div>
-                <p class="text-[11px] text-slate-400">Mendukung JPG, PNG, WEBP. Klik SIMPAN PERUBAHAN setelah unggah.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Identitas Teks, Jadwal & Warna -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
-          <h4 class="font-extrabold text-theme-navy text-base mb-5 pb-3 border-b border-slate-100">Teks Informasi, Jadwal & Tema Warna</h4>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- School Logo -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
+              <div id="cms-preview-school-logo" class="w-24 h-24 bg-white p-2 border-2 border-amber-400 rounded-full flex items-center justify-center shrink-0 overflow-hidden shadow-sm"></div>
+              <div class="flex-1 w-full text-center sm:text-left">
+                <p class="text-sm font-extrabold text-slate-800 mb-1">Logo Sekolah</p>
+                <p class="text-xs text-slate-500 mb-3">Format JPG/PNG (otomatis dikompres maks. 350px).</p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <label class="px-3.5 py-2 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs font-bold cursor-pointer shadow-sm transition">
+                    Pilih Gambar Logo
+                    <input type="file" id="cms-upload-school-logo" accept="image/*" onchange="handleLogoUpload(event, 'school')" class="hidden">
+                  </label>
+                  <button type="button" onclick="resetSingleLogo('school')" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-xs font-bold transition">
+                    Reset Default
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- OSIS Logo -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
+              <div id="cms-preview-osis-logo" class="w-24 h-24 bg-white p-2 border-2 border-slate-300 rounded-full flex items-center justify-center shrink-0 overflow-hidden shadow-sm"></div>
+              <div class="flex-1 w-full text-center sm:text-left">
+                <p class="text-sm font-extrabold text-slate-800 mb-1">Logo OSIS</p>
+                <p class="text-xs text-slate-500 mb-3">Format JPG/PNG (otomatis dikompres maks. 350px).</p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <label class="px-3.5 py-2 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs font-bold cursor-pointer shadow-sm transition">
+                    Pilih Gambar Logo
+                    <input type="file" id="cms-upload-osis-logo" accept="image/*" onchange="handleLogoUpload(event, 'osis')" class="hidden">
+                  </label>
+                  <button type="button" onclick="resetSingleLogo('osis')" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-xs font-bold transition">
+                    Reset Default
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CMS Text & Color Form -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-extrabold text-theme-navy">Pengaturan Teks, Jadwal &amp; Warna</h3>
+              <p class="text-xs text-slate-500">Semua perubahan langsung tersimpan permanen di server cloud.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="confirmResetCMS()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-xs font-bold transition">
+                RESET PENGATURAN
+              </button>
+              <button onclick="saveCMSSettings()" class="px-5 py-2.5 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                <i data-lucide="save" class="w-4 h-4"></i> SIMPAN PERUBAHAN
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Nama Sekolah</label>
               <input type="text" id="cms-school-name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
@@ -785,49 +727,59 @@
               <input type="text" id="cms-schedule-time" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
             </div>
 
-            <!-- Color Pickers & Presets -->
+            <!-- Color Pickers -->
             <div class="md:col-span-2 pt-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <p class="text-xs font-bold text-slate-600 uppercase">Warna Tema Aplikasi</p>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="applyColorPreset('#0B1E3F','#1D4ED8','#D4AF37')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Navy &amp; Emas (Default)</button>
-                  <button type="button" onclick="applyColorPreset('#064E3B','#059669','#D4AF37')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[11px] font-bold text-emerald-800">Hijau Islami</button>
-                  <button type="button" onclick="applyColorPreset('#1E1B4B','#4338CA','#F59E0B')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[11px] font-bold text-indigo-800">Indigo Modern</button>
-                </div>
-              </div>
+              <p class="text-xs font-bold text-slate-600 uppercase mb-3">Warna Tema Aplikasi</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
                   <input type="color" id="cms-color-navy" class="w-10 h-10 rounded-lg border-0 cursor-pointer">
                   <div>
-                    <p class="text-xs font-bold text-slate-800">Warna Utama (Navy)</p>
+                    <p class="text-xs font-bold text-slate-800">Biru Navy (Utama)</p>
                     <p class="text-[11px] text-slate-400">Header &amp; Hero</p>
                   </div>
                 </label>
                 <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
                   <input type="color" id="cms-color-blue" class="w-10 h-10 rounded-lg border-0 cursor-pointer">
                   <div>
-                    <p class="text-xs font-bold text-slate-800">Warna Aksen (Biru)</p>
+                    <p class="text-xs font-bold text-slate-800">Biru Elegan (Aksen)</p>
                     <p class="text-[11px] text-slate-400">Tombol &amp; Sorotan</p>
                   </div>
                 </label>
                 <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
                   <input type="color" id="cms-color-gold" class="w-10 h-10 rounded-lg border-0 cursor-pointer">
                   <div>
-                    <p class="text-xs font-bold text-slate-800">Warna Emas</p>
+                    <p class="text-xs font-bold text-slate-800">Emas</p>
                     <p class="text-[11px] text-slate-400">Badge &amp; Pemenang</p>
                   </div>
                 </label>
               </div>
             </div>
           </div>
+
+          <!-- Backup & Restore JSON -->
+          <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-800">Cadangan Data (Backup &amp; Restore .JSON)</h4>
+              <p class="text-xs text-slate-500">Simpan seluruh pengaturan, kandidat, pemilih &amp; suara ke file cadangan di perangkat Anda.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="downloadBackupJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="download-cloud" class="w-4 h-4"></i> Unduh Cadangan (.json)
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i> Pulihkan Cadangan (.json)
+                <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- TAB 3: MANAJEMEN KANDIDAT -->
+      <!-- TAB 2: KELOLA KANDIDAT -->
       <div id="atab-candidates" class="atab-panel hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
           <div>
-            <h3 class="text-lg font-extrabold text-theme-navy">Manajemen Pasangan Calon</h3>
+            <h3 class="text-lg font-extrabold text-theme-navy">Kelola Pasangan Calon</h3>
             <p class="text-xs text-slate-500">Tambah, edit, hapus, atau unggah foto pasangan calon secara fleksibel.</p>
           </div>
           <button onclick="openCandidateModal()" class="px-4 py-2.5 rounded-xl bg-theme-blue hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow flex items-center justify-center gap-1.5">
@@ -835,24 +787,22 @@
           </button>
         </div>
 
-        <div id="admin-candidates-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="admin-candidates-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <!-- TAB 4: MANAJEMEN DATA PEMILIH (TANPA NIS/NISN - HANYA NAMA, KELAS, KODE PEMILIH) -->
+      <!-- TAB 3: PEMILIH & TOKEN (TANPA NIS/NISN) -->
       <div id="atab-voters" class="atab-panel hidden space-y-5">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h3 class="text-lg font-extrabold text-theme-navy">Manajemen Data Pemilih (Tanpa NISN)</h3>
-            <p class="text-xs text-slate-500">Kelola daftar pemilih (Nama, Kelas, Kode Token), impor Excel/CSV, atau cetak kartu kode untuk siswa.</p>
+            <h3 class="text-lg font-extrabold text-theme-navy">Daftar Pemilih &amp; Kode Token Unik</h3>
+            <p class="text-xs text-slate-500">Kelola pemilih tanpa NIS/NISN. Bagikan Kode Pemilih (Token) atau cetak kartu pemilih siap gunting.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="printVoterCards()" class="px-3.5 py-2 rounded-xl bg-theme-navy hover:opacity-95 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Kartu Kode
+            <button onclick="openBulkTokenModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Buat Token Massal
             </button>
-            <button onclick="regenerateAllTokens()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Generate Token Massal
+            <button onclick="printVoterCards()" class="px-3.5 py-2 rounded-xl bg-theme-navy hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Kartu Kode Pemilih
             </button>
             <button onclick="downloadVoterTemplate()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5">
               <i data-lucide="download" class="w-4 h-4"></i> Template CSV
@@ -871,7 +821,7 @@
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="voter-search-input" oninput="renderAdminVoters()" placeholder="Cari nama siswa, kelas, atau kode pemilih..."
+            <input type="text" id="voter-search-input" oninput="renderAdminVoters()" placeholder="Cari nama pemilih, kelas, atau kode pemilih..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-blue-500">
           </div>
           <select id="voter-status-filter" onchange="renderAdminVoters()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium outline-none bg-white">
@@ -881,33 +831,76 @@
           </select>
         </div>
 
-        <!-- Voters Table (Tanpa kolom NIS/NISN) -->
+        <!-- Voters Table -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
               <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold border-b border-slate-200">
                 <tr>
-                  <th class="px-4 py-3 w-12">No</th>
-                  <th class="px-4 py-3">Nama Lengkap</th>
+                  <th class="px-4 py-3">No</th>
+                  <th class="px-4 py-3">Nama Pemilih</th>
                   <th class="px-4 py-3">Kelas</th>
                   <th class="px-4 py-3">Kode Pemilih (Token)</th>
                   <th class="px-4 py-3">Status</th>
                   <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="admin-voters-tbody" class="divide-y divide-slate-100">
-                <!-- Rendered dynamically -->
-              </tbody>
+              <tbody id="admin-voters-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 5: CETAK & UNDUH LAPORAN RESMI -->
+      <!-- TAB 4: REKAP & LAPORAN RESMI -->
       <div id="atab-reports" class="atab-panel hidden space-y-6">
+        <!-- Live Stats for Admin -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase">Total Pemilih</p>
+            <p id="adm-stat-total" class="text-2xl font-extrabold text-theme-navy mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase">Sudah Memilih</p>
+            <p id="adm-stat-voted" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase">Belum Memilih</p>
+            <p id="adm-stat-notvoted" class="text-2xl font-extrabold text-rose-500 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase">Suara Masuk</p>
+            <p id="adm-stat-votes" class="text-2xl font-extrabold text-theme-blue mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 col-span-2 lg:col-span-1">
+            <p class="text-xs font-semibold text-slate-400 uppercase">Partisipasi</p>
+            <p id="adm-stat-part" class="text-2xl font-extrabold text-amber-600 mt-1">0%</p>
+          </div>
+        </div>
+
+        <!-- Live Chart & Leader Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-bold text-theme-navy mb-4">Hitung Cepat Perolehan Suara (Khusus Admin)</h3>
+            <div class="relative h-72">
+              <canvas id="admin-live-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-theme-navy text-white rounded-2xl p-6 shadow-md flex flex-col items-center justify-center text-center border-2 border-amber-400/60">
+            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">Unggul Sementara</span>
+            <div class="w-32 h-32 rounded-2xl overflow-hidden border-2 border-amber-400 mb-3 bg-slate-800">
+              <img id="adm-leader-photo" src="" alt="Pemenang Sementara" class="w-full h-full object-cover">
+            </div>
+            <p id="adm-leader-no" class="text-xs font-bold text-amber-300">PASLON -</p>
+            <h4 id="adm-leader-names" class="font-extrabold text-lg mt-0.5 leading-snug">Belum ada suara</h4>
+            <p id="adm-leader-votes" class="text-sm text-slate-300 mt-2">0 Suara (0%)</p>
+          </div>
+        </div>
+
+        <!-- Official Signatories & Print/Excel -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
-          <h3 class="text-xl font-extrabold text-theme-navy mb-1">Cetak & Ekspor Laporan Resmi</h3>
-          <p class="text-xs text-slate-500 mb-6">Atur nama penanda tangan berita acara, lalu cetak/simpan sebagai PDF atau ekspor data ke Excel.</p>
+          <h3 class="text-xl font-extrabold text-theme-navy mb-1">Cetak &amp; Ekspor Berita Acara Resmi</h3>
+          <p class="text-xs text-slate-500 mb-6">Lengkapi nama penanda tangan laporan resmi sekolah, lalu cetak PDF atau ekspor Excel.</p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-5 rounded-2xl bg-slate-50 border border-slate-200">
             <div>
@@ -923,8 +916,8 @@
               <input type="text" id="sig-kepsek" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Tempat & Tanggal Laporan</label>
-              <input type="text" id="sig-citydate" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Garut, 07 Desember 2026">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tempat &amp; Tanggal Laporan</label>
+              <input type="text" id="sig-citydate" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
             </div>
             <div class="md:col-span-2 flex items-end">
               <button onclick="saveSignatories()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
@@ -939,8 +932,8 @@
                 <i data-lucide="printer" class="w-6 h-6"></i>
               </div>
               <div>
-                <p class="font-bold text-base">Cetak / Unduh PDF Laporan Resmi</p>
-                <p class="text-xs text-slate-300 mt-0.5">Format kop sekolah, foto pemenang, rekap suara & tanda tangan.</p>
+                <p class="font-bold text-base">Cetak / Simpan PDF Laporan Resmi</p>
+                <p class="text-xs text-slate-300 mt-0.5">Kop logo sekolah &amp; OSIS, foto pemenang, rekap suara &amp; tanda tangan.</p>
               </div>
             </button>
 
@@ -949,76 +942,82 @@
                 <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
               </div>
               <div>
-                <p class="font-bold text-base">Ekspor Data ke Excel (.xlsx)</p>
-                <p class="text-xs text-emerald-100 mt-0.5">Unduh rekapitulasi suara & daftar hadir pemilih.</p>
+                <p class="font-bold text-base">Ekspor Rekap ke Excel (.xlsx)</p>
+                <p class="text-xs text-emerald-100 mt-0.5">Unduh tabel perolehan suara &amp; daftar hadir pemilih.</p>
               </div>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- TAB 6: PANDUAN PEMBINA OSIS & PUBLIKASI ONLINE -->
-      <div id="atab-guide" class="atab-panel hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
-        <div>
-          <h3 class="text-xl font-extrabold text-theme-navy">Panduan Penggunaan & Publikasi Online</h3>
-          <p class="text-xs text-slate-500 mt-1">Langkah praktis untuk Pembina OSIS dan Panitia dalam menyelenggarakan pemilihan.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-extrabold text-theme-navy flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-theme-blue text-white text-xs flex items-center justify-center">1</span> Persiapan Sebelum Hari-H</h4>
-            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-              <li>Buka tab <strong>Logo &amp; CMS Tampilan</strong> untuk mengunggah Logo Sekolah &amp; Logo OSIS resmi, lalu klik <strong>SIMPAN PERUBAHAN</strong>.</li>
-              <li>Buka tab <strong>Kandidat</strong> untuk mengganti foto asli tiap pasangan calon serta memeriksa visi, misi, dan program kerja.</li>
-              <li>Buka tab <strong>Pemilih &amp; Token</strong>, impor daftar siswa dari Excel/CSV (kolom: <code>Nama, Kelas, Kode_Pemilih</code>), lalu klik <strong>Cetak Kartu Kode</strong> untuk dibagikan kepada siswa.</li>
-              <li>Klik <strong>Reset Semua Suara</strong> di tab Akun &amp; Reset jika sebelumnya dilakukan uji coba.</li>
-            </ul>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-extrabold text-theme-navy flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-theme-gold text-slate-900 text-xs flex items-center justify-center">2</span> Pelaksanaan &amp; Pengumuman Pemenang</h4>
-            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-              <li>Pastikan status <strong>Bilik Suara</strong> pada posisi <strong>DIBUKA</strong> dan <strong>Pengumuman Resmi</strong> pada posisi <strong>TERKUNCI</strong> selama pemilihan berlangsung.</li>
-              <li>Siswa membuka aplikasi di HP/laptop bilik suara, menekan <strong>MULAI MEMILIH</strong>, memasukkan <strong>Kode Pemilih</strong>, mengonfirmasi Nama &amp; Kelas, lalu memilih 1 Paslon.</li>
-              <li>Setelah waktu pemilihan selesai, tutup Bilik Suara, lalu aktifkan saklar <strong>Pengumuman Resmi &amp; Foto Pemenang</strong> agar foto pemenang tampil meriah di layar utama.</li>
-            </ul>
-          </div>
-
-          <div class="md:col-span-2 p-5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
-            <h4 class="font-extrabold text-theme-navy flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-theme-blue"></i> Cara Publikasi ke Internet (Gratis &amp; Cepat)</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Aplikasi ini berupa 1 file web mandiri (<code>evoting_osis.html</code>). Anda dapat mempublikasikannya secara gratis melalui <strong>Netlify Drop</strong> (seret file ke <em>app.netlify.com/drop</em>), <strong>Vercel</strong>, atau <strong>GitHub Pages</strong> agar dapat diakses melalui tautan (link) maupun QR Code oleh seluruh siswa SMP Terpadu Bina Insani menggunakan HP atau laptop masing-masing.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 7: AKUN ADMIN & RESET -->
-      <div id="atab-account" class="atab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-          <h3 class="text-lg font-extrabold text-theme-navy mb-1">Pengaturan Akun Admin</h3>
-          <p class="text-xs text-slate-500 mb-5">Ubah username dan password login Dashboard Admin.</p>
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Username Admin</label>
-              <input type="text" id="acc-username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+      <!-- TAB 5: AKUN ADMIN & PANDUAN PEMBINA OSIS -->
+      <div id="atab-guide" class="atab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Ubah Akun Admin -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+            <h3 class="text-lg font-extrabold text-theme-navy mb-1">Pengaturan Akun Admin</h3>
+            <p class="text-xs text-slate-500 mb-5">Ubah username dan password login Dashboard Admin.</p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Username Admin</label>
+                <input type="text" id="acc-username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Password Baru</label>
+                <input type="password" id="acc-password" placeholder="Kosongkan jika tidak diubah" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <button onclick="saveAdminAccount()" class="w-full py-2.5 rounded-xl bg-theme-blue text-white font-bold text-sm hover:brightness-110 transition">
+                Simpan Akun Admin
+              </button>
             </div>
+          </div>
+
+          <!-- Reset Suara Simulasi -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-rose-200 flex flex-col justify-between">
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Password Baru</label>
-              <input type="password" id="acc-password" placeholder="Masukkan password baru" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <h3 class="text-lg font-extrabold text-rose-700 mb-1">Reset Data Suara (Simulasi)</h3>
+              <p class="text-xs text-slate-500 mb-4">Menghapus seluruh suara masuk dan mengembalikan status semua pemilih menjadi "Belum Memilih". Gunakan fitur ini setelah uji coba selesai sebelum hari-H pemilihan.</p>
             </div>
-            <button onclick="saveAdminAccount()" class="w-full py-2.5 rounded-xl bg-theme-blue text-white font-bold text-sm hover:brightness-110 transition">
-              Simpan Akun Admin
+            <button onclick="confirmResetVotes()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Reset Semua Suara &amp; Status Memilih
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-rose-200">
-          <h3 class="text-lg font-extrabold text-rose-700 mb-1">Reset Data Suara (Simulasi)</h3>
-          <p class="text-xs text-slate-500 mb-5">Menghapus seluruh suara masuk dan mengembalikan status semua pemilih menjadi "Belum Memilih". Gunakan fitur ini sebelum hari-H pemilihan.</p>
-          <button onclick="confirmResetVotes()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
-            <i data-lucide="trash-2" class="w-4 h-4"></i> Reset Semua Suara &amp; Status Memilih
-          </button>
+        <!-- Panduan Lengkap Pembina OSIS -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <h3 class="text-xl font-extrabold text-theme-navy mb-2">Panduan Penggunaan untuk Pembina OSIS &amp; Panitia</h3>
+          <p class="text-xs text-slate-500 mb-6">Seluruh perubahan yang Anda simpan tersinkronisasi otomatis ke database cloud sehingga aman dan tidak hilang saat aplikasi ditutup.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm text-slate-600">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-extrabold text-theme-navy text-base">1. Persiapan Sebelum Hari-H</p>
+              <ul class="list-disc pl-4 space-y-1.5">
+                <li>Unggah <strong>Logo Sekolah</strong> dan <strong>Logo OSIS</strong> pada tab <em>CMS, Logo &amp; Kontrol</em>.</li>
+                <li>Lengkapi foto dan visi-misi pasangan calon pada tab <em>Kelola Kandidat</em>.</li>
+                <li>Masukkan daftar pemilih lewat <strong>Impor Excel/CSV</strong> atau <strong>Buat Token Massal</strong> di tab <em>Pemilih &amp; Token</em>, lalu klik <strong>Cetak Kartu Kode Pemilih</strong>.</li>
+                <li>Klik <strong>Unduh Cadangan (.json)</strong> sebagai salinan pengaman di laptop.</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-extrabold text-theme-navy text-base">2. Pelaksanaan Hari Pemilihan</p>
+              <ul class="list-disc pl-4 space-y-1.5">
+                <li>Pastikan status bilik suara <strong>DIBUKA</strong> dan pengumuman hasil dalam posisi <strong>TERKUNCI</strong>.</li>
+                <li>Siswa membuka halaman <strong>Bilik Suara</strong> di HP/laptop bilik suara, memasukkan <strong>Kode Pemilih</strong>, mengonfirmasi nama &amp; kelas, lalu memilih 1 paslon.</li>
+                <li>Satu kode pemilih otomatis terkunci setelah dipakai sehingga tidak bisa memilih dua kali.</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-extrabold text-theme-navy text-base">3. Pengumuman Pemenang</p>
+              <ul class="list-disc pl-4 space-y-1.5">
+                <li>Setelah waktu voting selesai, ubah status bilik suara menjadi <strong>DITUTUP</strong>.</li>
+                <li>Ubah status <strong>Pengumuman Resmi &amp; Foto Pemenang</strong> menjadi <strong>DIPUBLIKASIKAN</strong>.</li>
+                <li>Buka menu <strong>Hasil</strong> di proyektor aula untuk menampilkan <strong>Foto Pasangan Calon Pemenang</strong> secara meriah, lalu cetak Berita Acara PDF di tab <em>Rekap &amp; Laporan Resmi</em>.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1034,7 +1033,7 @@
       </div>
       <div class="flex items-center gap-3">
         <span id="db-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Database Online
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Tersimpan Permanen di Cloud ✓
         </span>
       </div>
     </div>
@@ -1046,7 +1045,7 @@
   <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl fade-in">
       <div class="flex items-center justify-between mb-5">
-        <h3 class="text-xl font-extrabold text-theme-navy">Login Admin OSIS</h3>
+        <h3 class="text-xl font-extrabold text-theme-navy">Login Pembina / Admin</h3>
         <button onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="admin-login-form" class="space-y-4">
@@ -1068,13 +1067,13 @@
   <!-- Modal 2: Confirm Vote -->
   <div id="modal-confirm-vote" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center fade-in">
-      <div class="w-24 h-24 rounded-2xl overflow-hidden mx-auto mb-4 border-2 border-theme-gold shadow-md">
+      <div class="w-24 h-24 rounded-2xl overflow-hidden mx-auto mb-4 border-2 border-amber-400 shadow-md">
         <img id="confirm-vote-photo" src="" alt="Paslon" class="w-full h-full object-cover">
       </div>
       <span id="confirm-vote-no" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">PASLON 01</span>
       <h3 class="text-xl font-extrabold text-theme-navy mb-1">Konfirmasi Pilihanmu</h3>
       <p id="confirm-vote-names" class="font-bold text-theme-blue text-base mb-3">-</p>
-      <p class="text-xs text-slate-500 mb-6">Apakah kamu yakin ingin memilih pasangan calon ini? Pilihan tidak dapat diubah setelah dikirim.</p>
+      <p class="text-xs text-slate-500 mb-6">Apakah kamu yakin ingin memilih pasangan calon ini? Pilihan bersifat rahasia dan tidak dapat diubah setelah dikirim.</p>
       <div class="flex gap-3">
         <button onclick="closeModal('modal-confirm-vote')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Batal</button>
         <button id="btn-submit-vote" onclick="submitConfirmedVote()" class="flex-1 py-3 rounded-xl bg-theme-blue hover:brightness-110 text-white font-bold text-sm shadow transition">Ya, Kirim Suara</button>
@@ -1098,7 +1097,7 @@
           <div class="flex-1 w-full">
             <label class="block text-xs font-bold text-slate-700 mb-1">Foto Pasangan Calon</label>
             <input type="file" id="cand-photo-input" accept="image/*" onchange="handleCandidatePhotoUpload(event)" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 w-full">
-            <p class="text-[11px] text-slate-400 mt-1">Otomatis dikompres agar ringan &amp; cepat dimuat.</p>
+            <p class="text-[11px] text-slate-400 mt-1">Otomatis dikompres (maks. 600px) agar tersimpan cepat di cloud.</p>
           </div>
         </div>
 
@@ -1144,7 +1143,7 @@
     </div>
   </div>
 
-  <!-- Modal 4: Add / Edit Voter (Tanpa NIS/NISN - Hanya Nama, Kelas, Kode Pemilih) -->
+  <!-- Modal 4: Add / Edit Voter (TANPA NIS/NISN) -->
   <div id="modal-voter" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
       <div class="flex items-center justify-between mb-5">
@@ -1159,20 +1158,45 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Kelas</label>
-          <input type="text" id="voter-kelas" required placeholder="Contoh: VII-A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase">
+          <input type="text" id="voter-kelas" required placeholder="Contoh: VIII-A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Kode Pemilih (Token Unik)</label>
           <div class="flex gap-2">
-            <input type="text" id="voter-code" required placeholder="OSIS-7A1" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase">
-            <button type="button" onclick="fillRandomVoterCode()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold whitespace-nowrap">
-              Buat Kode Otomatis
+            <input type="text" id="voter-code" required placeholder="OSIS-8A1" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase">
+            <button type="button" onclick="fillGeneratedVoterCode()" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold whitespace-nowrap">
+              Buat Otomatis
             </button>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-voter')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
           <button type="submit" class="px-6 py-2.5 rounded-xl bg-theme-blue text-white font-bold text-sm shadow">Simpan Pemilih</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4B: Bulk Token Generator per Kelas -->
+  <div id="modal-bulk-token" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-theme-navy">Buat Token Massal per Kelas</h3>
+        <button onclick="closeModal('modal-bulk-token')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Buat banyak kode pemilih sekaligus untuk satu kelas tanpa perlu mengetik satu per satu.</p>
+      <form id="bulk-token-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nama Kelas</label>
+          <input type="text" id="bulk-kelas" required placeholder="Contoh: VII-C" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Siswa</label>
+          <input type="number" id="bulk-count" required min="1" max="100" value="30" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-bulk-token')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-sm shadow">Generate Token</button>
         </div>
       </form>
     </div>
@@ -1206,15 +1230,15 @@
     // 1. DEFAULT SVG ASSETS & SEED DATA (TANPA NIS/NISN)
     // =========================================================================
     const DEFAULT_SCHOOL_SVG = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="46" fill="#1D4ED8" stroke="#D4AF37" stroke-width="4"/>
+      <circle cx="50" cy="50" r="46" fill="#1D4ED8" stroke="#D97706" stroke-width="4"/>
       <path d="M50 18 L76 32 L50 46 L24 32 Z" fill="#FFFFFF"/>
       <path d="M32 42 V64 C32 72 68 72 68 64 V42 L50 52 Z" fill="#FDE68A"/>
       <circle cx="50" cy="78" r="5" fill="#FFFFFF"/>
     </svg>`;
 
     const DEFAULT_OSIS_SVG = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="46" fill="#0B1E3F" stroke="#D4AF37" stroke-width="4"/>
-      <polygon points="50,16 59,38 83,38 64,52 71,75 50,61 29,75 36,52 17,38 41,38" fill="#D4AF37"/>
+      <circle cx="50" cy="50" r="46" fill="#0B1F3A" stroke="#D97706" stroke-width="4"/>
+      <polygon points="50,16 59,38 83,38 64,52 71,75 50,61 29,75 36,52 17,38 41,38" fill="#F59E0B"/>
       <text x="50" y="90" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="sans-serif">OSIS</text>
     </svg>`;
 
@@ -1226,26 +1250,25 @@
         <path d="M75 310 C75 245 215 245 215 310 Z" fill="#ffffff" fill-opacity="0.9"/>
         <circle cx="255" cy="165" r="42" fill="#fde68a" fill-opacity="0.95"/>
         <path d="M190 310 C190 250 320 250 320 310 Z" fill="#fde68a" fill-opacity="0.95"/>
-        <rect x="130" y="330" width="140" height="36" rx="18" fill="#0B1E3F" fill-opacity="0.85"/>
-        <text x="200" y="354" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-weight="bold" font-size="18">PASLON ${no}</text>
+        <rect x="130" y="330" width="140" height="36" rx="18" fill="#0B1F3A" fill-opacity="0.88"/>
+        <text x="200" y="354" text-anchor="middle" fill="#FBBF24" font-family="sans-serif" font-weight="bold" font-size="18">PASLON ${no}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     const DEFAULT_SETTINGS = {
       schoolName: "SMP Terpadu Bina Insani",
-      electionTitle: "E-Voting Pemilihan Ketua dan Wakil Ketua OSIS",
+      electionTitle: "Pemilihan Ketua dan Wakil Ketua OSIS",
       period: "2027/2028",
       slogan: "Satu Suara, Satu Pilihan, Untuk OSIS yang Lebih Baik",
       scheduleDate: "Senin, 07 Desember 2026",
       scheduleTime: "07.30 - 14.00 WIB",
       isVotingOpen: true,
       isResultPublished: false,
-      colors: { navy: "#0B1E3F", blue: "#1D4ED8", gold: "#D4AF37" },
+      logoShape: "circle",
+      colors: { navy: "#0B1F3A", blue: "#1D4ED8", gold: "#D97706" },
       schoolLogo: "",
       osisLogo: "",
-      schoolLogoShape: "circle",
-      osisLogoShape: "circle",
       adminUsername: "admin",
       adminPassword: "osis2027",
       signatories: {
@@ -1289,7 +1312,6 @@
       }
     ];
 
-    // 12 Data Pemilih Contoh Siap Pakai (Tanpa NIS / NISN)
     const SEED_VOTERS = [
       { name: "Ahmad Fauzan", kelas: "VII-A", code: "OSIS-7A1", hasVoted: false, votedAt: null },
       { name: "Siti Rahmawati", kelas: "VII-A", code: "OSIS-7A2", hasVoted: false, votedAt: null },
@@ -1298,15 +1320,15 @@
       { name: "Muhammad Raihan", kelas: "VIII-A", code: "OSIS-8A1", hasVoted: false, votedAt: null },
       { name: "Zahra Aulia", kelas: "VIII-A", code: "OSIS-8A2", hasVoted: false, votedAt: null },
       { name: "Fajar Nugroho", kelas: "VIII-B", code: "OSIS-8B1", hasVoted: false, votedAt: null },
-      { name: "Intan Permatasari", kelas: "VIII-B", code: "OSIS-8B2", hasVoted: false, votedAt: null },
-      { name: "Dimas Saputra", kelas: "IX-A", code: "OSIS-9A1", hasVoted: false, votedAt: null },
-      { name: "Aisyah Nur Hidayah", kelas: "IX-A", code: "OSIS-9A2", hasVoted: false, votedAt: null },
-      { name: "Rafi Akbar Maulana", kelas: "IX-B", code: "OSIS-9B1", hasVoted: false, votedAt: null },
-      { name: "Salma Khairunnisa", kelas: "IX-B", code: "OSIS-9B2", hasVoted: false, votedAt: null }
+      { name: "Dina Oktaviani", kelas: "VIII-B", code: "OSIS-8B2", hasVoted: false, votedAt: null },
+      { name: "Intan Permatasari", kelas: "IX-A", code: "OSIS-9A1", hasVoted: false, votedAt: null },
+      { name: "Dimas Saputra", kelas: "IX-A", code: "OSIS-9A2", hasVoted: false, votedAt: null },
+      { name: "Aisyah Nur Hidayah", kelas: "IX-B", code: "OSIS-9B1", hasVoted: false, votedAt: null },
+      { name: "Rafi Ramadhan", kelas: "IX-B", code: "OSIS-9B2", hasVoted: false, votedAt: null }
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & FIREBASE SETUP
+    // 2. APPLICATION STATE & FIREBASE CLOUD SETUP
     // =========================================================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'evoting-bina-insani-2027';
     let db = null;
@@ -1320,7 +1342,7 @@
       voters: [],
       votes: [],
       isAdminLoggedIn: false,
-      pendingVoter: null,
+      verifiedVoter: null,
       activeVoter: null,
       pendingCandidateId: null,
       tempCandPhoto: "",
@@ -1353,12 +1375,11 @@
         } else {
           state.candidates = SEED_CANDIDATES.map((c, i) => ({ id: 'cand-' + (i + 1), ...c }));
           state.voters = SEED_VOTERS.map((v, i) => ({ id: 'voter-' + (i + 1), ...v }));
-          document.getElementById('db-status-badge').innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Lokal`;
           renderAll();
         }
       } catch (err) {
         console.error("Init error:", err);
-        showToast("Gagal terhubung ke database: " + err.message, "error");
+        showToast("Gagal terhubung ke cloud: " + err.message, "error");
       } finally {
         const loader = document.getElementById('global-loader');
         loader.classList.add('opacity-0');
@@ -1417,7 +1438,7 @@
       onSnapshot(getPublicCol('voters'), (snap) => {
         const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-        list.sort((a, b) => String(a.code || '').localeCompare(String(b.code || ''), undefined, { numeric: true }));
+        list.sort((a, b) => String(a.kelas).localeCompare(String(b.kelas)) || String(a.name).localeCompare(String(b.name)));
         state.voters = list;
         renderAll();
       }, (err) => console.error("Voters listener error:", err));
@@ -1431,7 +1452,7 @@
     }
 
     // =========================================================================
-    // 3. UI UTILITIES (TOAST, MODAL, IMAGE COMPRESSION)
+    // 3. UI UTILITIES & IMAGE COMPRESSION
     // =========================================================================
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -1467,7 +1488,7 @@
       document.getElementById('modal-confirm-generic').classList.remove('hidden');
     }
 
-    function compressImage(file, maxWidth = 320, quality = 0.78) {
+    function compressImage(file, maxWidth = 350, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1484,9 +1505,9 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            // Preserve transparency if PNG/WEBP
-            const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-            resolve(canvas.toDataURL(outType, quality));
+            // Keep transparency for PNG logos if needed, else JPEG
+            const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+            resolve(canvas.toDataURL(mime, quality));
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -1496,24 +1517,24 @@
       });
     }
 
-    function applyLogoContainerShape(el, shape, baseClasses) {
+    function applyLogoFrameClasses(el, shape, isSchool = true) {
       if (!el) return;
+      el.classList.remove('rounded-full', 'rounded-2xl', 'rounded-none', 'border-2', 'border-amber-400', 'border-white', 'border-white/80', 'border-slate-300', 'border-0', 'bg-white', 'bg-transparent', 'p-1', 'p-2', 'p-0', 'shadow-md', 'shadow-xl');
       if (shape === 'none') {
-        el.className = `${baseClasses} rounded-none bg-transparent border-0 shadow-none p-0`;
+        el.classList.add('rounded-none', 'border-0', 'bg-transparent', 'p-0');
       } else if (shape === 'rounded') {
-        el.className = `${baseClasses} rounded-2xl bg-white border-2 border-theme-gold shadow-lg p-1.5`;
+        el.classList.add('rounded-2xl', 'bg-white', 'p-1.5', 'shadow-md', 'border-2', isSchool ? 'border-amber-400' : 'border-slate-200');
       } else {
-        el.className = `${baseClasses} rounded-full bg-white border-2 border-theme-gold shadow-lg p-1.5`;
+        el.classList.add('rounded-full', 'bg-white', 'p-1.5', 'shadow-md', 'border-2', isSchool ? 'border-amber-400' : 'border-slate-200');
       }
     }
 
-    function renderLogoInto(elId, customDataUrl, defaultSvg, shape = 'circle', baseClasses = '') {
+    function renderLogoInto(elId, customDataUrl, defaultSvg, shape = 'circle', isSchool = true) {
       const el = document.getElementById(elId);
       if (!el) return;
-      if (baseClasses) applyLogoContainerShape(el, shape, baseClasses);
-      const imgRadius = shape === 'circle' ? 'rounded-full' : shape === 'rounded' ? 'rounded-xl' : '';
+      applyLogoFrameClasses(el, shape, isSchool);
       if (customDataUrl) {
-        el.innerHTML = `<img src="${customDataUrl}" alt="Logo" class="w-full h-full object-contain ${imgRadius}">`;
+        el.innerHTML = `<img src="${customDataUrl}" alt="Logo" class="w-full h-full object-contain">`;
       } else {
         el.innerHTML = defaultSvg;
       }
@@ -1551,29 +1572,31 @@
       lucide.createIcons();
     };
 
-    window.quickJumpEditLogo = () => {
-      if (!state.isAdminLoggedIn) return;
-      navigateTo('admin');
-      switchAdminTab('cms');
-    };
-
     window.toggleMobileMenu = () => {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     };
 
+    window.openLogoEditorShortcut = () => {
+      if (!state.isAdminLoggedIn) return openAdminEntry();
+      navigateTo('admin');
+      switchAdminTab('cms');
+      setTimeout(() => {
+        document.getElementById('logo-editor-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    };
+
     function applyThemeAndSettings() {
       const s = state.settings;
-      document.documentElement.style.setProperty('--color-navy', s.colors.navy || '#0B1E3F');
+      const shape = s.logoShape || 'circle';
+      document.documentElement.style.setProperty('--color-navy', s.colors.navy || '#0B1F3A');
       document.documentElement.style.setProperty('--color-blue', s.colors.blue || '#1D4ED8');
-      document.documentElement.style.setProperty('--color-gold', s.colors.gold || '#D4AF37');
+      document.documentElement.style.setProperty('--color-gold', s.colors.gold || '#D97706');
 
-      // Logos with customizable shapes
-      renderLogoInto('nav-school-logo', s.schoolLogo, DEFAULT_SCHOOL_SVG, s.schoolLogoShape, 'w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center overflow-hidden');
-      renderLogoInto('nav-osis-logo', s.osisLogo, DEFAULT_OSIS_SVG, s.osisLogoShape, 'w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center overflow-hidden');
-      renderLogoInto('hero-school-logo', s.schoolLogo, DEFAULT_SCHOOL_SVG, s.schoolLogoShape, 'w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center overflow-hidden transition-all');
-      renderLogoInto('hero-osis-logo', s.osisLogo, DEFAULT_OSIS_SVG, s.osisLogoShape, 'w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center overflow-hidden transition-all');
+      renderLogoInto('nav-school-logo', s.schoolLogo, DEFAULT_SCHOOL_SVG, shape, true);
+      renderLogoInto('nav-osis-logo', s.osisLogo, DEFAULT_OSIS_SVG, shape, false);
+      renderLogoInto('hero-school-logo', s.schoolLogo, DEFAULT_SCHOOL_SVG, shape, true);
+      renderLogoInto('hero-osis-logo', s.osisLogo, DEFAULT_OSIS_SVG, shape, false);
 
-      // Texts
       document.getElementById('nav-school-name').textContent = s.schoolName;
       document.getElementById('nav-period').textContent = `E-Voting OSIS • Periode ${s.period}`;
       document.getElementById('hero-school-name').textContent = s.schoolName;
@@ -1586,7 +1609,6 @@
       document.querySelectorAll('.footer-school-name, .thanks-school-name, .res-school-name').forEach(el => el.textContent = s.schoolName);
       document.querySelectorAll('.footer-period, .res-period').forEach(el => el.textContent = s.period);
 
-      // Voting Status Pill
       const dot = document.getElementById('hero-status-dot');
       const txt = document.getElementById('hero-status-text');
       if (s.isVotingOpen) {
@@ -1597,7 +1619,6 @@
         txt.textContent = "Pemilihan Sedang Ditutup";
       }
 
-      // Winner Announcement Banner
       const banner = document.getElementById('home-winner-banner');
       const navDot = document.getElementById('nav-result-dot');
       if (s.isResultPublished) {
@@ -1608,19 +1629,19 @@
         navDot.classList.add('hidden');
       }
 
-      // Admin shortcut buttons for logo editing
-      const navLogoBtn = document.getElementById('nav-quick-logo-btn');
-      const heroLogoBtn = document.getElementById('hero-quick-logo-btn');
+      // Admin shortcut buttons visibility
+      const navEditLogo = document.getElementById('nav-edit-logo-btn');
+      const heroEditLogo = document.getElementById('hero-edit-logo-btn');
       if (state.isAdminLoggedIn) {
-        navLogoBtn.classList.remove('hidden');
-        navLogoBtn.classList.add('inline-flex');
-        heroLogoBtn.classList.remove('hidden');
-        heroLogoBtn.classList.add('inline-flex');
+        navEditLogo.classList.remove('hidden');
+        navEditLogo.classList.add('inline-flex');
+        heroEditLogo.classList.remove('hidden');
+        heroEditLogo.classList.add('inline-flex');
       } else {
-        navLogoBtn.classList.add('hidden');
-        navLogoBtn.classList.remove('inline-flex');
-        heroLogoBtn.classList.add('hidden');
-        heroLogoBtn.classList.remove('inline-flex');
+        navEditLogo.classList.add('hidden');
+        navEditLogo.classList.remove('inline-flex');
+        heroEditLogo.classList.add('hidden');
+        heroEditLogo.classList.remove('inline-flex');
       }
     }
 
@@ -1639,7 +1660,7 @@
     }
 
     // =========================================================================
-    // 5. PUBLIC CANDIDATES & VOTING LOGIC (HANYA KODE PEMILIH - TANPA NISN)
+    // 5. PUBLIC CANDIDATES & VOTING LOGIC (TOKEN ONLY — NO NIS/NISN)
     // =========================================================================
     function renderPublicCandidates() {
       const grid = document.getElementById('candidates-public-grid');
@@ -1649,13 +1670,13 @@
       }
 
       grid.innerHTML = state.candidates.map(c => {
-        const misiItems = (c.misi || '').split('\n').filter(Boolean).map(m => `<li class="flex items-start gap-2"><span class="text-theme-gold font-bold">•</span><span>${m}</span></li>`).join('');
+        const misiItems = (c.misi || '').split('\n').filter(Boolean).map(m => `<li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>${m}</span></li>`).join('');
         const prokerItems = (c.proker || '').split('\n').filter(Boolean).map(p => `<span class="inline-block px-2.5 py-1 rounded-lg bg-blue-50 text-theme-blue text-xs font-semibold">${p}</span>`).join('');
         return `
           <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition border border-slate-200/80 flex flex-col">
             <div class="relative h-64 bg-slate-100">
-              <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1E3F')}" alt="Paslon ${c.number}" class="w-full h-full object-cover">
-              <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-theme-navy/90 text-amber-300 font-extrabold text-sm border border-theme-gold/60 shadow">
+              <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1F3A')}" alt="Paslon ${c.number}" class="w-full h-full object-cover">
+              <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-theme-navy/90 text-amber-300 font-extrabold text-sm border border-amber-400/60 shadow">
                 PASLON ${c.number}
               </div>
             </div>
@@ -1690,7 +1711,7 @@
     function updateVoteViewState() {
       const closedEl = document.getElementById('vote-closed-state');
       const verifyEl = document.getElementById('vote-verify-state');
-      const idConfirmEl = document.getElementById('vote-identity-confirm-state');
+      const confirmIdEl = document.getElementById('vote-confirm-identity-state');
       const ballotEl = document.getElementById('vote-ballot-state');
       const thanksEl = document.getElementById('vote-thanks-state');
 
@@ -1699,7 +1720,7 @@
       if (!state.settings.isVotingOpen) {
         closedEl.classList.remove('hidden');
         verifyEl.classList.add('hidden');
-        idConfirmEl.classList.add('hidden');
+        confirmIdEl.classList.add('hidden');
         ballotEl.classList.add('hidden');
         return;
       }
@@ -1707,16 +1728,16 @@
       closedEl.classList.add('hidden');
       if (state.activeVoter) {
         verifyEl.classList.add('hidden');
-        idConfirmEl.classList.add('hidden');
+        confirmIdEl.classList.add('hidden');
         ballotEl.classList.remove('hidden');
         renderBallotCandidates();
-      } else if (state.pendingVoter) {
+      } else if (state.verifiedVoter) {
         verifyEl.classList.add('hidden');
-        idConfirmEl.classList.remove('hidden');
+        confirmIdEl.classList.remove('hidden');
         ballotEl.classList.add('hidden');
       } else {
         verifyEl.classList.remove('hidden');
-        idConfirmEl.classList.add('hidden');
+        confirmIdEl.classList.add('hidden');
         ballotEl.classList.add('hidden');
       }
     }
@@ -1736,29 +1757,28 @@
       const voter = state.voters.find(v => String(v.code || '').trim().toUpperCase() === input);
 
       if (!voter) {
-        errEl.textContent = "Kode Pemilih tidak ditemukan. Periksa kembali kartu pemilihmu.";
+        errEl.textContent = "Kode Pemilih tidak ditemukan. Periksa kembali kartu kode pemilihmu.";
         errEl.classList.remove('hidden');
         return;
       }
 
       if (voter.hasVoted) {
-        errEl.textContent = `Kode pemilih atas nama ${voter.name} (${voter.kelas}) sudah digunakan untuk memilih.`;
+        errEl.textContent = `Kode ${voter.code} atas nama ${voter.name} (${voter.kelas}) sudah digunakan untuk memilih.`;
         errEl.classList.remove('hidden');
         return;
       }
 
-      state.pendingVoter = voter;
-      document.getElementById('id-confirm-code').textContent = voter.code;
-      document.getElementById('id-confirm-name').textContent = voter.name;
-      document.getElementById('id-confirm-kelas').textContent = voter.kelas;
+      state.verifiedVoter = voter;
+      document.getElementById('id-card-name').textContent = voter.name;
+      document.getElementById('id-card-kelas').textContent = voter.kelas;
+      document.getElementById('id-card-code').textContent = voter.code;
       document.getElementById('voter-code-input').value = '';
       updateVoteViewState();
     });
 
     window.proceedToBallot = () => {
-      if (!state.pendingVoter) return;
-      state.activeVoter = state.pendingVoter;
-      state.pendingVoter = null;
+      if (!state.verifiedVoter) return;
+      state.activeVoter = state.verifiedVoter;
       document.getElementById('active-voter-info').textContent = `${state.activeVoter.name} • Kelas ${state.activeVoter.kelas} (Kode: ${state.activeVoter.code})`;
       updateVoteViewState();
     };
@@ -1768,7 +1788,7 @@
       grid.innerHTML = state.candidates.map(c => `
         <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-slate-200 hover:border-theme-blue transition flex flex-col">
           <div class="relative h-56 bg-slate-100">
-            <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1E3F')}" alt="Paslon ${c.number}" class="w-full h-full object-cover">
+            <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1F3A')}" alt="Paslon ${c.number}" class="w-full h-full object-cover">
             <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-theme-navy text-amber-300 font-extrabold text-sm shadow">
               PASLON ${c.number}
             </div>
@@ -1790,7 +1810,7 @@
       const c = state.candidates.find(x => x.id === candId);
       if (!c) return;
       state.pendingCandidateId = candId;
-      document.getElementById('confirm-vote-photo').src = c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1E3F');
+      document.getElementById('confirm-vote-photo').src = c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1F3A');
       document.getElementById('confirm-vote-no').textContent = `PASLON ${c.number}`;
       document.getElementById('confirm-vote-names').textContent = `${c.ketua} & ${c.wakil}`;
       document.getElementById('modal-confirm-vote').classList.remove('hidden');
@@ -1800,17 +1820,15 @@
       if (!state.activeVoter || !state.pendingCandidateId) return;
       const btn = document.getElementById('btn-submit-vote');
       btn.disabled = true;
-      btn.textContent = "Mengirim...";
+      btn.textContent = "Menyimpan...";
 
       try {
         const votedAt = new Date().toISOString();
         if (isFirebaseReady && currentUser) {
-          // 1. Update voter status ONLY (no candidateId stored -> strict secrecy)
           await updateDoc(getPublicDoc('voters', state.activeVoter.id), {
             hasVoted: true,
             votedAt
           });
-          // 2. Store anonymous ballot (no voterId or code stored)
           await addDoc(getPublicCol('votes'), {
             candidateId: state.pendingCandidateId,
             timestamp: votedAt
@@ -1823,12 +1841,12 @@
         }
 
         closeModal('modal-confirm-vote');
+        state.verifiedVoter = null;
         state.activeVoter = null;
-        state.pendingVoter = null;
         state.pendingCandidateId = null;
         document.getElementById('vote-ballot-state').classList.add('hidden');
         document.getElementById('vote-thanks-state').classList.remove('hidden');
-        showToast("Suara berhasil dikirim secara rahasia!");
+        showToast("Suara berhasil dikirim secara rahasia ke cloud!");
       } catch (err) {
         console.error("Vote submit error:", err);
         showToast("Gagal mengirim suara: " + err.message, "error");
@@ -1839,14 +1857,14 @@
     };
 
     window.cancelVotingSession = () => {
+      state.verifiedVoter = null;
       state.activeVoter = null;
-      state.pendingVoter = null;
       updateVoteViewState();
     };
 
     window.resetVoteView = () => {
+      state.verifiedVoter = null;
       state.activeVoter = null;
-      state.pendingVoter = null;
       document.getElementById('vote-thanks-state').classList.add('hidden');
       updateVoteViewState();
     };
@@ -1875,13 +1893,19 @@
 
     function triggerConfetti() {
       if (typeof confetti === 'function') {
-        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#1D4ED8', '#FFFFFF', '#F59E0B'] });
+        confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 }, colors: ['#F59E0B', '#1D4ED8', '#FFFFFF', '#D97706'] });
       }
     }
 
     function renderPublicResults() {
       const lockedEl = document.getElementById('results-locked-state');
       const pubEl = document.getElementById('results-published-state');
+      const res = computeResults();
+
+      const lockedInfo = document.getElementById('locked-part-info');
+      if (lockedInfo) {
+        lockedInfo.textContent = `${res.votedCount} / ${res.totalVoters} Pemilih (${res.participation}%)`;
+      }
 
       if (!state.settings.isResultPublished) {
         lockedEl.classList.remove('hidden');
@@ -1892,10 +1916,8 @@
       lockedEl.classList.add('hidden');
       pubEl.classList.remove('hidden');
 
-      const res = computeResults();
-
       if (res.winner) {
-        document.getElementById('winner-photo').src = res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1E3F');
+        document.getElementById('winner-photo').src = res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1F3A');
         document.getElementById('winner-badge-no').textContent = `PASLON ${res.winner.number}`;
         document.getElementById('winner-names').textContent = `${res.winner.ketua} & ${res.winner.wakil}`;
         document.getElementById('winner-motto').textContent = res.winner.motto ? `"${res.winner.motto}"` : '';
@@ -1913,7 +1935,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
           <div class="flex items-center justify-between gap-3 mb-2">
             <div class="flex items-center gap-3">
-              <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1E3F')}" class="w-11 h-11 rounded-xl object-cover border border-slate-200">
+              <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1F3A')}" class="w-11 h-11 rounded-xl object-cover border border-slate-200">
               <div>
                 <p class="text-xs font-bold text-theme-blue">PASLON ${c.number}</p>
                 <p class="font-bold text-slate-800 text-sm">${c.ketua} &amp; ${c.wakil}</p>
@@ -1938,7 +1960,7 @@
       if (!ctx) return;
       if (state[chartKey]) state[chartKey].destroy();
 
-      const palette = ['#1D4ED8', '#D4AF37', '#0B1E3F', '#0284C7', '#059669'];
+      const palette = ['#1D4ED8', '#D97706', '#0B1F3A', '#0284C7', '#059669'];
       state[chartKey] = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -1988,7 +2010,7 @@
         document.getElementById('nav-admin-label').textContent = "Dashboard";
         applyThemeAndSettings();
         navigateTo('admin');
-        showToast("Selamat datang di Dashboard Admin!");
+        showToast("Berhasil masuk ke Dashboard Admin!");
       } else {
         errEl.textContent = "Username atau password salah.";
         errEl.classList.remove('hidden');
@@ -2013,17 +2035,19 @@
           b.className = "atab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200";
         }
       });
-      if (tabName === 'overview') renderAdminOverview();
       if (tabName === 'cms') populateCMSForm();
       if (tabName === 'candidates') renderAdminCandidates();
       if (tabName === 'voters') renderAdminVoters();
-      if (tabName === 'reports') populateSignatoriesForm();
-      if (tabName === 'account') document.getElementById('acc-username').value = state.settings.adminUsername;
+      if (tabName === 'reports') {
+        renderAdminOverview();
+        populateSignatoriesForm();
+      }
+      if (tabName === 'guide') document.getElementById('acc-username').value = state.settings.adminUsername;
       lucide.createIcons();
     };
 
     // =========================================================================
-    // 8. ADMIN OVERVIEW & TOGGLES
+    // 8. ADMIN OVERVIEW, CMS & MANUAL LOGO EDITOR (AUTO-SAVE TO CLOUD)
     // =========================================================================
     function renderAdminOverview() {
       const s = state.settings;
@@ -2053,7 +2077,7 @@
       document.getElementById('adm-stat-part').textContent = `${res.participation}%`;
 
       if (res.winner && res.totalVotes > 0) {
-        document.getElementById('adm-leader-photo').src = res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1E3F');
+        document.getElementById('adm-leader-photo').src = res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1F3A');
         document.getElementById('adm-leader-no').textContent = `PASLON ${res.winner.number}`;
         document.getElementById('adm-leader-names').textContent = `${res.winner.ketua} & ${res.winner.wakil}`;
         document.getElementById('adm-leader-votes').textContent = `${res.winner.votes} Suara (${res.winner.percent}%)`;
@@ -2079,83 +2103,93 @@
     window.toggleVotingStatus = async () => {
       const updated = { ...state.settings, isVotingOpen: !state.settings.isVotingOpen };
       await persistSettings(updated);
-      showToast(updated.isVotingOpen ? "Bilik Suara DIBUKA!" : "Bilik Suara DITUTUP!");
+      showToast(updated.isVotingOpen ? "Bilik Suara DIBUKA & tersimpan di cloud!" : "Bilik Suara DITUTUP!");
     };
 
     window.togglePublishStatus = async () => {
       const updated = { ...state.settings, isResultPublished: !state.settings.isResultPublished };
       await persistSettings(updated);
-      showToast(updated.isResultPublished ? "Pengumuman Pemenang Resmi DIBUKA ke Publik!" : "Pengumuman Resmi DIKUNCI kembali.");
+      showToast(updated.isResultPublished ? "Pengumuman Pemenang Resmi DIBUKA!" : "Pengumuman Resmi DIKUNCI.");
     };
 
-    // =========================================================================
-    // 9. CMS SETTINGS & MANUAL LOGO EDITOR
-    // =========================================================================
-    let tempSchoolLogo = null;
-    let tempOsisLogo = null;
+    let tempSchoolLogo = "";
+    let tempOsisLogo = "";
 
     function populateCMSForm() {
       const s = state.settings;
+      const shape = s.logoShape || 'circle';
       document.getElementById('cms-school-name').value = s.schoolName;
       document.getElementById('cms-period').value = s.period;
       document.getElementById('cms-title').value = s.electionTitle;
       document.getElementById('cms-slogan').value = s.slogan;
       document.getElementById('cms-schedule-date').value = s.scheduleDate;
       document.getElementById('cms-schedule-time').value = s.scheduleTime;
+      document.getElementById('cms-logo-shape').value = shape;
       document.getElementById('cms-color-navy').value = s.colors.navy;
       document.getElementById('cms-color-blue').value = s.colors.blue;
       document.getElementById('cms-color-gold').value = s.colors.gold;
-      document.getElementById('cms-school-logo-shape').value = s.schoolLogoShape || 'circle';
-      document.getElementById('cms-osis-logo-shape').value = s.osisLogoShape || 'circle';
-      tempSchoolLogo = s.schoolLogo;
-      tempOsisLogo = s.osisLogo;
-      previewLogoShape();
+      tempSchoolLogo = s.schoolLogo || "";
+      tempOsisLogo = s.osisLogo || "";
+      renderLogoInto('cms-preview-school-logo', tempSchoolLogo, DEFAULT_SCHOOL_SVG, shape, true);
+      renderLogoInto('cms-preview-osis-logo', tempOsisLogo, DEFAULT_OSIS_SVG, shape, false);
     }
 
-    window.previewLogoShape = () => {
-      const sShape = document.getElementById('cms-school-logo-shape').value;
-      const oShape = document.getElementById('cms-osis-logo-shape').value;
-      renderLogoInto('cms-preview-school-logo', tempSchoolLogo, DEFAULT_SCHOOL_SVG, sShape, 'w-28 h-28 flex items-center justify-center shrink-0 overflow-hidden');
-      renderLogoInto('cms-preview-osis-logo', tempOsisLogo, DEFAULT_OSIS_SVG, oShape, 'w-28 h-28 flex items-center justify-center shrink-0 overflow-hidden');
+    window.previewLogoShape = async () => {
+      const shape = document.getElementById('cms-logo-shape').value;
+      renderLogoInto('cms-preview-school-logo', tempSchoolLogo, DEFAULT_SCHOOL_SVG, shape, true);
+      renderLogoInto('cms-preview-osis-logo', tempOsisLogo, DEFAULT_OSIS_SVG, shape, false);
+      const updated = { ...state.settings, logoShape: shape };
+      await persistSettings(updated);
+      showToast("Bentuk bingkai logo diperbarui & tersimpan di cloud!");
     };
 
     window.handleLogoUpload = async (event, type) => {
       const file = event.target.files[0];
       if (!file) return;
       try {
-        const compressed = await compressImage(file, 320, 0.82);
+        const compressed = await compressImage(file, 350, 0.8);
+        const shape = document.getElementById('cms-logo-shape').value;
         if (type === 'school') {
           tempSchoolLogo = compressed;
+          renderLogoInto('cms-preview-school-logo', compressed, DEFAULT_SCHOOL_SVG, shape, true);
         } else {
           tempOsisLogo = compressed;
+          renderLogoInto('cms-preview-osis-logo', compressed, DEFAULT_OSIS_SVG, shape, false);
         }
-        previewLogoShape();
-        showToast("Logo siap disimpan. Klik SIMPAN PERUBAHAN.");
+        // Auto-save logo immediately to cloud
+        const updated = {
+          ...state.settings,
+          logoShape: shape,
+          schoolLogo: tempSchoolLogo,
+          osisLogo: tempOsisLogo
+        };
+        await persistSettings(updated);
+        showToast(`Logo ${type === 'school' ? 'Sekolah' : 'OSIS'} berhasil disimpan permanen di cloud!`);
       } catch (err) {
         showToast("Gagal memproses gambar logo.", "error");
       }
     };
 
-    window.resetSingleLogo = (type) => {
+    window.resetSingleLogo = async (type) => {
+      const shape = document.getElementById('cms-logo-shape').value;
       if (type === 'school') {
         tempSchoolLogo = "";
-        document.getElementById('cms-upload-school-logo').value = "";
+        renderLogoInto('cms-preview-school-logo', "", DEFAULT_SCHOOL_SVG, shape, true);
       } else {
         tempOsisLogo = "";
-        document.getElementById('cms-upload-osis-logo').value = "";
+        renderLogoInto('cms-preview-osis-logo', "", DEFAULT_OSIS_SVG, shape, false);
       }
-      previewLogoShape();
-      showToast("Logo dikembalikan ke bawaan. Klik SIMPAN PERUBAHAN.", "info");
-    };
-
-    window.applyColorPreset = (navy, blue, gold) => {
-      document.getElementById('cms-color-navy').value = navy;
-      document.getElementById('cms-color-blue').value = blue;
-      document.getElementById('cms-color-gold').value = gold;
-      showToast("Preset warna dipilih. Klik SIMPAN PERUBAHAN.", "info");
+      const updated = {
+        ...state.settings,
+        schoolLogo: tempSchoolLogo,
+        osisLogo: tempOsisLogo
+      };
+      await persistSettings(updated);
+      showToast(`Logo ${type === 'school' ? 'Sekolah' : 'OSIS'} dikembalikan ke default.`, "info");
     };
 
     window.saveCMSSettings = async () => {
+      const shape = document.getElementById('cms-logo-shape').value;
       const updated = {
         ...state.settings,
         schoolName: document.getElementById('cms-school-name').value.trim() || DEFAULT_SETTINGS.schoolName,
@@ -2164,10 +2198,9 @@
         slogan: document.getElementById('cms-slogan').value.trim(),
         scheduleDate: document.getElementById('cms-schedule-date').value.trim(),
         scheduleTime: document.getElementById('cms-schedule-time').value.trim(),
+        logoShape: shape,
         schoolLogo: tempSchoolLogo || "",
         osisLogo: tempOsisLogo || "",
-        schoolLogoShape: document.getElementById('cms-school-logo-shape').value,
-        osisLogoShape: document.getElementById('cms-osis-logo-shape').value,
         colors: {
           navy: document.getElementById('cms-color-navy').value,
           blue: document.getElementById('cms-color-blue').value,
@@ -2175,7 +2208,7 @@
         }
       };
       await persistSettings(updated);
-      showToast("Pengaturan Logo & CMS berhasil disimpan permanen!");
+      showToast("Seluruh pengaturan CMS tersimpan permanen di cloud!");
     };
 
     window.confirmResetCMS = () => {
@@ -2183,7 +2216,11 @@
         "Reset Pengaturan Tampilan?",
         "Semua teks, warna, dan logo akan dikembalikan ke pengaturan awal SMP Terpadu Bina Insani.",
         async () => {
-          const resetObj = { ...DEFAULT_SETTINGS, adminUsername: state.settings.adminUsername, adminPassword: state.settings.adminPassword };
+          const resetObj = {
+            ...DEFAULT_SETTINGS,
+            adminUsername: state.settings.adminUsername,
+            adminPassword: state.settings.adminPassword
+          };
           await persistSettings(resetObj);
           populateCMSForm();
           showToast("Pengaturan berhasil direset ke default.");
@@ -2191,8 +2228,75 @@
       );
     };
 
+    // Backup & Restore JSON
+    window.downloadBackupJSON = () => {
+      const backupPayload = {
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        candidates: state.candidates,
+        voters: state.voters,
+        votes: state.votes
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_EVoting_OSIS_${state.settings.period.replace('/', '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File cadangan (.json) berhasil diunduh!");
+    };
+
+    window.restoreBackupJSON = async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed.settings || !Array.isArray(parsed.candidates) || !Array.isArray(parsed.voters)) {
+          throw new Error("Format file cadangan tidak valid.");
+        }
+
+        if (isFirebaseReady && currentUser) {
+          await setDoc(getPublicDoc('settings', 'main'), parsed.settings);
+
+          for (const c of state.candidates) await deleteDoc(getPublicDoc('candidates', c.id));
+          for (const c of parsed.candidates) {
+            const { id, ...rest } = c;
+            await addDoc(getPublicCol('candidates'), rest);
+          }
+
+          for (const v of state.voters) await deleteDoc(getPublicDoc('voters', v.id));
+          for (const v of parsed.voters) {
+            const { id, ...rest } = v;
+            await addDoc(getPublicCol('voters'), rest);
+          }
+
+          for (const vt of state.votes) await deleteDoc(getPublicDoc('votes', vt.id));
+          if (Array.isArray(parsed.votes)) {
+            for (const vt of parsed.votes) {
+              const { id, ...rest } = vt;
+              await addDoc(getPublicCol('votes'), rest);
+            }
+          }
+        } else {
+          state.settings = parsed.settings;
+          state.candidates = parsed.candidates;
+          state.voters = parsed.voters;
+          state.votes = parsed.votes || [];
+          renderAll();
+        }
+        populateCMSForm();
+        showToast("Data berhasil dipulihkan & disimpan ke cloud!");
+      } catch (err) {
+        showToast("Gagal memulihkan cadangan: " + err.message, "error");
+      } finally {
+        event.target.value = '';
+      }
+    };
+
     // =========================================================================
-    // 10. ADMIN CANDIDATES CRUD
+    // 9. ADMIN CANDIDATES CRUD
     // =========================================================================
     function renderAdminCandidates() {
       const list = document.getElementById('admin-candidates-list');
@@ -2204,7 +2308,7 @@
       list.innerHTML = state.candidates.map(c => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
           <div class="relative h-48 bg-slate-100">
-            <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1E3F')}" class="w-full h-full object-cover">
+            <img src="${c.photo || makeAvatarSVG(c.number, '#1D4ED8', '#0B1F3A')}" class="w-full h-full object-cover">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-navy text-amber-300 font-bold text-xs">PASLON ${c.number}</span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
@@ -2243,7 +2347,7 @@
         document.getElementById('modal-cand-title').textContent = "Tambah Pasangan Calon";
         document.getElementById('cand-id').value = '';
         document.getElementById('cand-number').value = nextNo;
-        state.tempCandPhoto = makeAvatarSVG(nextNo, '#1D4ED8', '#0B1E3F');
+        state.tempCandPhoto = makeAvatarSVG(nextNo, '#1D4ED8', '#0B1F3A');
       }
       document.getElementById('cand-photo-preview').src = state.tempCandPhoto;
       document.getElementById('modal-candidate').classList.remove('hidden');
@@ -2253,7 +2357,7 @@
       const file = event.target.files[0];
       if (!file) return;
       try {
-        state.tempCandPhoto = await compressImage(file, 450, 0.76);
+        state.tempCandPhoto = await compressImage(file, 600, 0.78);
         document.getElementById('cand-photo-preview').src = state.tempCandPhoto;
       } catch (err) {
         showToast("Gagal memproses foto kandidat.", "error");
@@ -2290,11 +2394,11 @@
         renderAll();
       }
       closeModal('modal-candidate');
-      showToast("Data kandidat berhasil disimpan!");
+      showToast("Data kandidat berhasil disimpan permanen di cloud!");
     });
 
     window.confirmDeleteCandidate = (id) => {
-      openConfirmDialog("Hapus Pasangan Calon?", "Data pasangan calon ini akan dihapus permanen.", async () => {
+      openConfirmDialog("Hapus Pasangan Calon?", "Data pasangan calon ini akan dihapus permanen dari cloud.", async () => {
         if (isFirebaseReady && currentUser) {
           await deleteDoc(getPublicDoc('candidates', id));
         } else {
@@ -2306,23 +2410,23 @@
     };
 
     // =========================================================================
-    // 11. ADMIN VOTERS CRUD, TOKEN GENERATOR, PRINT CARDS & IMPORT
+    // 10. ADMIN VOTERS & TOKEN GENERATOR (TANPA NIS/NISN)
     // =========================================================================
-    function generateUniqueToken(existingSet) {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let token = "";
+    function generateUniqueToken(kelasHint = '') {
+      const cleanKelas = kelasHint.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
       do {
-        let rand = "";
+        let rand = '';
         for (let i = 0; i < 4; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
-        token = `OSIS-${rand}`;
-      } while (existingSet.has(token));
-      existingSet.add(token);
-      return token;
+        code = cleanKelas ? `OSIS-${cleanKelas}-${rand}` : `OSIS-${rand}`;
+      } while (state.voters.some(v => String(v.code).toUpperCase() === code));
+      return code;
     }
 
-    window.fillRandomVoterCode = () => {
-      const existing = new Set(state.voters.map(v => String(v.code || '').toUpperCase()));
-      document.getElementById('voter-code').value = generateUniqueToken(existing);
+    window.fillGeneratedVoterCode = () => {
+      const kelas = document.getElementById('voter-kelas').value.trim();
+      document.getElementById('voter-code').value = generateUniqueToken(kelas);
     };
 
     window.renderAdminVoters = () => {
@@ -2346,11 +2450,11 @@
 
       tbody.innerHTML = filtered.map((v, idx) => `
         <tr class="hover:bg-slate-50/80">
-          <td class="px-4 py-3 text-slate-400 font-semibold">${idx + 1}</td>
+          <td class="px-4 py-3 text-slate-400 font-medium">${idx + 1}</td>
           <td class="px-4 py-3 font-semibold text-slate-800">${v.name}</td>
           <td class="px-4 py-3 text-slate-600">${v.kelas}</td>
           <td class="px-4 py-3">
-            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-theme-blue font-mono font-extrabold text-xs">${v.code || '-'}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-theme-blue font-mono font-extrabold text-xs tracking-wider">${v.code || '-'}</span>
           </td>
           <td class="px-4 py-3">
             ${v.hasVoted
@@ -2377,9 +2481,9 @@
         document.getElementById('voter-kelas').value = v.kelas;
         document.getElementById('voter-code').value = v.code || '';
       } else {
-        document.getElementById('modal-voter-title').textContent = "Tambah Pemilih Baru";
+        document.getElementById('modal-voter-title').textContent = "Tambah Pemilih";
         document.getElementById('voter-id').value = '';
-        fillRandomVoterCode();
+        document.getElementById('voter-code').value = generateUniqueToken();
       }
       document.getElementById('modal-voter').classList.remove('hidden');
     };
@@ -2388,17 +2492,13 @@
       e.preventDefault();
       const id = document.getElementById('voter-id').value;
       const name = document.getElementById('voter-name').value.trim();
-      const kelas = document.getElementById('voter-kelas').value.trim().toUpperCase();
+      const kelas = document.getElementById('voter-kelas').value.trim();
       let code = document.getElementById('voter-code').value.trim().toUpperCase();
-      if (!code) {
-        const existing = new Set(state.voters.map(v => String(v.code || '').toUpperCase()));
-        code = generateUniqueToken(existing);
-      }
+      if (!code) code = generateUniqueToken(kelas);
 
-      // Prevent duplicate Voter Code
-      const dup = state.voters.find(v => String(v.code || '').toUpperCase() === code && v.id !== id);
+      const dup = state.voters.find(v => String(v.code).toUpperCase() === code && v.id !== id);
       if (dup) {
-        showToast(`Kode Pemilih ${code} sudah dipakai oleh ${dup.name}!`, "error");
+        showToast(`Kode pemilih ${code} sudah dipakai oleh ${dup.name}!`, "error");
         return;
       }
 
@@ -2418,11 +2518,46 @@
         renderAll();
       }
       closeModal('modal-voter');
-      showToast("Data pemilih disimpan!");
+      showToast("Data pemilih disimpan permanen!");
+    });
+
+    window.openBulkTokenModal = () => {
+      document.getElementById('bulk-token-form').reset();
+      document.getElementById('bulk-count').value = 30;
+      document.getElementById('modal-bulk-token').classList.remove('hidden');
+    };
+
+    document.getElementById('bulk-token-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const kelas = document.getElementById('bulk-kelas').value.trim();
+      const count = parseInt(document.getElementById('bulk-count').value, 10) || 1;
+      const usedCodes = new Set(state.voters.map(v => String(v.code).toUpperCase()));
+
+      for (let i = 1; i <= count; i++) {
+        let code = generateUniqueToken(kelas);
+        while (usedCodes.has(code)) code = generateUniqueToken(kelas);
+        usedCodes.add(code);
+
+        const voterObj = {
+          name: `Pemilih ${kelas} #${String(i).padStart(2, '0')}`,
+          kelas,
+          code,
+          hasVoted: false,
+          votedAt: null
+        };
+        if (isFirebaseReady && currentUser) {
+          await addDoc(getPublicCol('voters'), voterObj);
+        } else {
+          state.voters.push({ id: 'v-' + Date.now() + Math.random(), ...voterObj });
+        }
+      }
+      if (!isFirebaseReady) renderAll();
+      closeModal('modal-bulk-token');
+      showToast(`${count} token pemilih kelas ${kelas} berhasil dibuat!`);
     });
 
     window.confirmDeleteVoter = (id) => {
-      openConfirmDialog("Hapus Data Pemilih?", "Pemilih ini akan dihapus dari daftar pemilih tetap.", async () => {
+      openConfirmDialog("Hapus Data Pemilih?", "Pemilih dan kode token ini akan dihapus dari daftar pemilih tetap.", async () => {
         if (isFirebaseReady && currentUser) {
           await deleteDoc(getPublicDoc('voters', id));
         } else {
@@ -2433,65 +2568,13 @@
       });
     };
 
-    window.regenerateAllTokens = () => {
-      openConfirmDialog(
-        "Generate Token Massal?",
-        "Semua pemilih akan dibuatkan Kode Pemilih (Token Unik) acak yang baru. Lanjutkan?",
-        async () => {
-          const used = new Set();
-          for (const v of state.voters) {
-            const newCode = generateUniqueToken(used);
-            if (isFirebaseReady && currentUser) {
-              await updateDoc(getPublicDoc('voters', v.id), { code: newCode });
-            } else {
-              v.code = newCode;
-            }
-          }
-          if (!isFirebaseReady) renderAll();
-          showToast("Seluruh Kode Pemilih berhasil diperbarui!");
-        }
-      );
-    };
-
-    window.printVoterCards = () => {
-      if (!state.voters.length) return showToast("Belum ada data pemilih untuk dicetak.", "error");
-      const s = state.settings;
-      const cardsHtml = state.voters.map(v => `
-        <div style="border:1.5px dashed #334155;border-radius:10px;padding:10px 12px;background:#FFFFFF;page-break-inside:avoid;">
-          <div style="font-size:9px;font-weight:800;text-transform:uppercase;color:#1D4ED8;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:6px;">
-            KARTU PEMILIH E-VOTING OSIS • ${s.period}
-          </div>
-          <div style="font-size:10px;color:#475569;">${s.schoolName}</div>
-          <div style="font-size:12px;font-weight:800;color:#0B1E3F;margin-top:4px;">${v.name}</div>
-          <div style="font-size:11px;color:#334155;margin-bottom:6px;">Kelas: <strong>${v.kelas}</strong></div>
-          <div style="background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:5px 8px;text-align:center;">
-            <span style="font-size:9px;color:#64748B;display:block;">KODE PEMILIH (TOKEN):</span>
-            <span style="font-family:monospace;font-size:14px;font-weight:900;letter-spacing:1.5px;color:#0B1E3F;">${v.code}</span>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('print-report-area').innerHTML = `
-        <div style="font-family:'Inter',sans-serif;">
-          <div style="text-align:center;margin-bottom:14px;">
-            <strong style="font-size:14px;">DAFTAR KARTU KODE PEMILIH E-VOTING OSIS</strong><br>
-            <span style="font-size:11px;color:#475569;">${s.schoolName} • Periode ${s.period} (Gunting sesuai garis putus-putus)</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;">
-            ${cardsHtml}
-          </div>
-        </div>
-      `;
-      window.print();
-    };
-
     window.downloadVoterTemplate = () => {
-      const csv = "Nama,Kelas,Kode_Pemilih\nBudi Santoso,VII-C,OSIS-7C1\nCitra Dewi,VIII-C,\n";
+      const csv = "Nama,Kelas,Kode_Pemilih\nBudi Santoso,VII-C,OSIS-7C1\nCitra Dewi,VIII-C,OSIS-8C1\n";
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = "Template_Pemilih_OSIS_Tanpa_NISN.csv";
+      a.download = "Template_Pemilih_OSIS_BinaInsani.csv";
       a.click();
       URL.revokeObjectURL(url);
     };
@@ -2510,15 +2593,14 @@
 
         for (const r of rows) {
           const name = String(r.Nama || r.nama || r.Name || '').trim();
-          const kelas = String(r.Kelas || r.kelas || '-').trim().toUpperCase();
+          const kelas = String(r.Kelas || r.kelas || '-').trim();
           let code = String(r.Kode_Pemilih || r.Kode || r.kode || '').trim().toUpperCase();
           if (!name) continue;
           if (!code || existingCodes.has(code)) {
-            code = generateUniqueToken(existingCodes);
-          } else {
-            existingCodes.add(code);
+            code = generateUniqueToken(kelas);
           }
 
+          existingCodes.add(code);
           const voterObj = { name, kelas, code, hasVoted: false, votedAt: null };
           if (isFirebaseReady && currentUser) {
             await addDoc(getPublicCol('voters'), voterObj);
@@ -2528,7 +2610,7 @@
           added++;
         }
         if (!isFirebaseReady) renderAll();
-        showToast(`Berhasil mengimpor ${added} pemilih baru!`);
+        showToast(`Berhasil mengimpor ${added} pemilih baru ke cloud!`);
       } catch (err) {
         console.error(err);
         showToast("Gagal membaca file Excel/CSV.", "error");
@@ -2537,8 +2619,45 @@
       }
     };
 
+    // Printable Cut-Out Voter Cards
+    window.printVoterCards = () => {
+      if (!state.voters.length) {
+        return showToast("Belum ada data pemilih untuk dicetak.", "error");
+      }
+      const s = state.settings;
+      const cardsHtml = state.voters.map(v => `
+        <div style="border:1.5px dashed #475569;border-radius:10px;padding:12px;background:#FFFFFF;page-break-inside:avoid;">
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#1D4ED8;border-bottom:1px solid #E2E8F0;padding-bottom:4px;margin-bottom:6px;">
+            KARTU PEMILIH E-VOTING OSIS • ${s.period}
+          </div>
+          <div style="font-size:11px;font-weight:700;color:#0B1F3A;">${s.schoolName}</div>
+          <div style="margin-top:6px;font-size:11px;color:#334155;">
+            Nama: <strong>${v.name}</strong><br>
+            Kelas: <strong>${v.kelas}</strong>
+          </div>
+          <div style="margin-top:8px;padding:6px;background:#F1F5F9;border-radius:6px;text-align:center;">
+            <span style="font-size:9px;color:#64748B;display:block;">KODE PEMILIH (RAHASIA):</span>
+            <span style="font-family:monospace;font-size:15px;font-weight:900;color:#0B1F3A;letter-spacing:1.5px;">${v.code}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('print-report-area').innerHTML = `
+        <div style="font-family:'Inter',sans-serif;">
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="font-size:15px;font-weight:800;">DAFTAR KARTU KODE PEMILIH E-VOTING OSIS</div>
+            <div style="font-size:12px;color:#475569;">${s.schoolName} • Periode ${s.period} (Gunting sesuai garis putus-putus)</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+      window.print();
+    };
+
     // =========================================================================
-    // 12. REPORTS (PRINT PDF & EXPORT EXCEL)
+    // 11. REPORTS (PRINT PDF & EXPORT EXCEL)
     // =========================================================================
     function populateSignatoriesForm() {
       const sig = state.settings.signatories || DEFAULT_SETTINGS.signatories;
@@ -2579,11 +2698,11 @@
       `).join('');
 
       const winnerHtml = res.winner && res.totalVotes > 0 ? `
-        <div style="margin-top:20px;padding:16px;border:2px solid #0B1E3F;border-radius:12px;display:flex;align-items:center;gap:16px;background:#F8FAFC;">
-          <img src="${res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1E3F')}" style="width:90px;height:90px;object-fit:cover;border-radius:10px;border:2px solid #D4AF37;">
+        <div style="margin-top:20px;padding:16px;border:2px solid #0B1F3A;border-radius:12px;display:flex;align-items:center;gap:16px;background:#F8FAFC;">
+          <img src="${res.winner.photo || makeAvatarSVG(res.winner.number, '#1D4ED8', '#0B1F3A')}" style="width:92px;height:92px;object-fit:cover;border-radius:10px;border:2px solid #D97706;">
           <div>
             <div style="font-size:11px;font-weight:bold;text-transform:uppercase;color:#B45309;">Pasangan Calon Terpilih</div>
-            <div style="font-size:18px;font-weight:800;color:#0B1E3F;margin:2px 0;">PASLON ${res.winner.number}: ${res.winner.ketua} &amp; ${res.winner.wakil}</div>
+            <div style="font-size:18px;font-weight:800;color:#0B1F3A;margin:2px 0;">PASLON ${res.winner.number}: ${res.winner.ketua} &amp; ${res.winner.wakil}</div>
             <div style="font-size:13px;color:#334155;">Perolehan: <strong>${res.winner.votes} Suara (${res.winner.percent}%)</strong></div>
           </div>
         </div>
@@ -2666,9 +2785,9 @@
       const ws1 = XLSX.utils.json_to_sheet(rekapRows);
       XLSX.utils.book_append_sheet(wb, ws1, "Rekapitulasi Suara");
 
-      const voterRows = state.voters.map((v, idx) => ({
-        "No": idx + 1,
-        "Nama Lengkap": v.name,
+      const voterRows = state.voters.map((v, i) => ({
+        "No": i + 1,
+        "Nama Pemilih": v.name,
         "Kelas": v.kelas,
         "Kode Pemilih": v.code || "-",
         "Status": v.hasVoted ? "Sudah Memilih" : "Belum Memilih",
@@ -2682,7 +2801,7 @@
     };
 
     // =========================================================================
-    // 13. ADMIN ACCOUNT & RESET VOTES
+    // 12. ADMIN ACCOUNT & RESET VOTES
     // =========================================================================
     window.saveAdminAccount = async () => {
       const u = document.getElementById('acc-username').value.trim();
@@ -2695,7 +2814,7 @@
       };
       await persistSettings(updated);
       document.getElementById('acc-password').value = '';
-      showToast("Akun Admin berhasil diperbarui!");
+      showToast("Akun Admin berhasil diperbarui & tersimpan di cloud!");
     };
 
     window.confirmResetVotes = () => {
@@ -2717,12 +2836,11 @@
             state.voters.forEach(v => { v.hasVoted = false; v.votedAt = null; });
             renderAll();
           }
-          showToast("Seluruh suara berhasil direset untuk simulasi/pemilihan baru.");
+          showToast("Seluruh suara berhasil direset.");
         }
       );
     };
 
-    // Start Application
     initApp();
   </script>
 </body>
